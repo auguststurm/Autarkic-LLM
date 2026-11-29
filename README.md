@@ -90,14 +90,14 @@ Use a **fresh** turboquant build (arch tag `qwen35`). For untested ports: smoke-
 | MacBook Air M4 | 24 GB | Metal | [Qwen3.6-35B-A3B UD-IQ4_NL](https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF/tree/main) (MoE, turbo2 V, 61k ctx) | ✅ Tested | [guide](M4-MacBook-Air-24GB/M4-MacBook-Air-Qwen3.6.md) |
 | Windows RTX 3090 (WSL2) | 24 GB | CUDA (sm_86) | [LFM2.5-2.6B Q8_0](https://huggingface.co/LiquidAI/LFM2.5-2.6B-GGUF/tree/main) (128k q8/q8, **FA on**, no `FA_ALL_QUANTS`) | ⚠️ Untested | [guide](Win-RTX3090-24GB/Windows-RTX3090-LFM2.5-2.6B.md) |
 | Windows RTX 3090 (WSL2) | 24 GB | CUDA (sm_86) | [Ternary Bonsai 2 27B PQ2_0](https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf/tree/main) (131k q8/q8; PTQ1_0 A/B; **PrismML fork**) | ⚠️ Untested | [guide](Win-RTX3090-24GB/Windows-RTX3090-Bonsai-2-27B.md) |
-| Windows RTX 3090 (WSL2) | 24 GB | CUDA (sm_86) | [Inkling 2 Mini UD-Q4_K_XL](https://huggingface.co/unsloth/Inkling-2-Mini-GGUF) (65536 q8/q8, one slot, llama.cpp **master**) | ⚠️ Untested | [guide](Win-RTX3090-24GB/Windows-RTX3090-Inkling-2-Mini.md) |
+| Windows RTX 3090 (WSL2) | 24 GB | CUDA (sm_86) | [Inkling 2 Mini Uncensored AD-Q4_K](https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF) + DSpark `n=3` (2×64k private q8/q8 + vision, llama.cpp **master** b12843; `1×128k`/`2×128k`/`1×256k` & `AD-Q5_K`/`AD-IQ4_XS` presets) | ⚠️ Untested | [guide](Win-RTX3090-24GB/Windows-RTX3090-Inkling-2-Mini.md) |
 | Windows RTX 4090 (WSL2) | 24 GB | CUDA | [Qwen3.6-27B UD-Q4_K_XL](https://huggingface.co/unsloth/Qwen3.6-27B-GGUF/tree/main) (96k q8/q8 Pi agent) | ✅ Tested | [guide](Win-RTX4090-24GB/Windows-RTX4090-Qwen3.6.md) |
 | Windows RTX 4090 (WSL2) | 24 GB | CUDA (sm_89) | [Inkling 2 Mini UD-Q4_K_XL](https://huggingface.co/unsloth/Inkling-2-Mini-GGUF) (98304 q8/q8, one slot, llama.cpp **master**) | ⚠️ Untested | [guide](Win-RTX4090-24GB/Windows-RTX4090-Inkling-2-Mini.md) |
-| ASUS GeForce RTX 5070 Ti (WSL2) | 16 GB GDDR7 | CUDA (sm_120) | [Inkling 2 Mini UD-Q3_K_XL](https://huggingface.co/unsloth/Inkling-2-Mini-GGUF) (32768 q8/q8, one slot, llama.cpp **master**) | ⚠️ Untested | [guide](Win-RTX5070Ti-16GB/Windows-RTX5070Ti-Inkling-2-Mini.md) |
+| ASUS GeForce RTX 5070 Ti (WSL2) | 16 GB GDDR7 | CUDA (sm_120) | [Inkling 2 Mini Uncensored AD-IQ3_S](https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF) (1×64k q8/q8 all-GPU, `--no-mmproj-offload`, llama.cpp **master** b12843; DSpark `n=3` & 4-bit `-ot` tail-offload presets up to `1×128k`/`2×64k`) | ⚠️ Untested | [guide](Win-RTX5070Ti-16GB/Windows-RTX5070Ti-Inkling-2-Mini.md) |
 | Windows RTX 4090 (WSL2) | 24 GB | CUDA (sm_89) | [LFM2.5-2.6B Q8_0](https://huggingface.co/LiquidAI/LFM2.5-2.6B-GGUF/tree/main) (128k q8/q8, **FA on**, `--no-mmap`) | ⚠️ Untested | [guide](Win-RTX4090-24GB/Windows-RTX4090-LFM2.5-2.6B.md) |
 | MacBook Pro M5 | 48 GB | Metal | [Qwen3.6-27B UD-Q5_K_XL](https://huggingface.co/unsloth/Qwen3.6-27B-GGUF/tree/main) (196k ctx) | ✅ Tested | [guide](M5-MacBook-Pro-48GB/M5-MacBook-Pro-Qwen3.6.md) |
 | MacBook Pro M5 | 48 GB | Metal | [Qwen3.8-27B UD-Q5_K_XL](https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/tree/main) (196k q8/q8, ported from 3.6) | ⚠️ Untested | [guide](M5-MacBook-Pro-48GB/M5-MacBook-Pro-Qwen3.8.md) |
-| MacBook Pro M5 | 48 GB | Metal | [Inkling 2 Mini UD-Q8_K_XL](https://huggingface.co/unsloth/Inkling-2-Mini-GGUF) (524288 q8/q8, one slot, llama.cpp **master**) | ⚠️ Untested | [guide](M5-MacBook-Pro-48GB/M5-MacBook-Pro-Inkling-2-Mini.md) |
+| MacBook Pro M5 | 48 GB | Metal | [Inkling 2 Mini Uncensored AD-Q5_K](https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF) (2×128k q8/q8, ubatch 256 on stock **master** b12843 pre-#32808; `AD-Q4_K`/`AD-Q6_K` & DSpark `n=3` A/B; post-#32808 `2×256k`/`4×128k`/`1×512k`) | ⚠️ Untested | [guide](M5-MacBook-Pro-48GB/M5-MacBook-Pro-Inkling-2-Mini.md) |
 | MacBook Pro M1 Pro | 32 GB | Metal | [Inkling 2 Mini UD-Q4_K_XL](https://huggingface.co/unsloth/Inkling-2-Mini-GGUF) (131072 q8/q8, one slot, llama.cpp **master**) | ⚠️ Untested | [guide](M1-MacBook-Pro-32GB/M1-MacBook-Pro-Inkling-2-Mini.md) |
 | RTX PRO 5000 Blackwell (Forge GPU 1) | 48 GB (48935 MiB) | CUDA (sm_120) | Qwen3.8-27B RVN Q8_0 + mmproj (262k q8/q8, `CUDA_VISIBLE_DEVICES=1`; blower cap 270 W) | ⚠️ Untested | [guide](RTX-PRO-5000-48GB/RTX-PRO-5000-Qwen3.8.md) |
 | RTX PRO 5000 Blackwell (Forge GPU 1) | 48 GB (48935 MiB) | CUDA (sm_120) | [Inkling 2 Mini Uncensored AD-Q6_K](https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF) + DSpark `n=5` (4×128k private q8/q8, llama.cpp **master** b12843, `CUDA_VISIBLE_DEVICES=1`, ubatch 512; `4×192k`/`2×256k`/`1×512k` presets + squad blueprint) | ✅ Tested | [guide](RTX-PRO-5000-48GB/RTX-PRO-5000-Inkling-2-Mini.md) |
@@ -110,7 +110,7 @@ Use a **fresh** turboquant build (arch tag `qwen35`). For untested ports: smoke-
 | DGX Spark Founders Edition | 128 GB | CUDA (GB10) | [Qwen3.8-27B UD-Q6_K_XL](https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/tree/main) (262k q8/turbo4, ported from 3.6) | ⚠️ Untested | [guide](DGX-Spark-128GB/DGX-Spark-Qwen3.8.md) |
 | DGX Spark Founders Edition | 128 GB | CUDA (GB10) | [LFM2.5-2.6B Q8_0](https://huggingface.co/LiquidAI/LFM2.5-2.6B-GGUF/tree/main) (128k q8/q8, **FA on**; GB10 `"121"`, not the Jetson/3090 cmake) | ⚠️ Untested | [guide](DGX-Spark-128GB/DGX-Spark-LFM2.5-2.6B.md) |
 | DGX Spark Founders Edition | 128 GB | CUDA (GB10) | [Ternary Bonsai 2 27B PQ2_0](https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf/tree/main) (262k q8/q8; PTQ1_0 A/B; **PrismML fork**) | ⚠️ Untested | [guide](DGX-Spark-128GB/DGX-Spark-Bonsai-2-27B.md) |
-| DGX Spark Founders Edition | 128 GB | CUDA (GB10) | [Inkling 2 Mini UD-Q8_K_XL](https://huggingface.co/unsloth/Inkling-2-Mini-GGUF) (524288 ×4 private q8/q8, llama.cpp **master**, `sm_121`) | ⚠️ Untested | [guide](DGX-Spark-128GB/DGX-Spark-Inkling-2-Mini.md) |
+| DGX Spark Founders Edition | 128 GB | CUDA (GB10) | [Inkling 2 Mini Uncensored AD-Q6_K](https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF) + DSpark `n=3` (4×512k private q8/q8 + vision, llama.cpp **master** b12843, `sm_121`; `AD-Q4_K` 273 GB/s speed alt, `2×1M`/`2×512k`/`1×1M`/`8×256k` presets) | ⚠️ Untested | [guide](DGX-Spark-128GB/DGX-Spark-Inkling-2-Mini.md) |
 | Dual RTX 6000 Pro Max-Q | 192 GB | CUDA | [Qwen3.6-27B UD-Q8_K_XL](https://huggingface.co/unsloth/Qwen3.6-27B-GGUF/tree/main) (262k q8/q8 Pi agent) | ✅ Tested | [guide](Dual-RTX6000-192GB/Dual-RTX6000-Qwen3.6.md) |
 | Dual RTX 6000 Pro Max-Q | 192 GB | CUDA | [Qwen3.8-27B UD-Q8_K_XL](https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/tree/main) (262k q8/q8 Pi agent) | ✅ Tested | [guide](Dual-RTX6000-192GB/Dual-RTX6000-Qwen3.8.md) |
 | Dual RTX 6000 Pro Max-Q | 192 GB | CUDA | Localmaxing (one per card): 2× [Qwen3.8-27B](https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/tree/main), or 27B + [Coder-30B](https://huggingface.co/unsloth/Qwen3-Coder-30B-A3B-Instruct-GGUF/tree/main) / [35B-A3B](https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF/tree/main) | ✅ Load+decode (2× Q6) | [guide](Dual-RTX6000-192GB/Dual-RTX6000-Qwen3.8-localmaxing.md) |
@@ -153,11 +153,11 @@ Autarkic-LLM/
 │   └── example-skills/search-topic-research/
 ├── glossary.md
 ├── AMD-7900-XTX/                   # Vulkan Qwen3.6 MTP (tested) · Bonsai 2 HIP untested · Inkling 2 Mini Vulkan untested (Q4 @ 128000)
-├── DGX-Spark-128GB/                # 3.6 tested · 3.8 port untested · LFM2.5 untested (128k FA on) · Bonsai 2 untested · Inkling 2 Mini untested (524288 ×4)
+├── DGX-Spark-128GB/                # 3.6 tested · 3.8 port untested · LFM2.5 untested (128k FA on) · Bonsai 2 untested · Inkling 2 Mini untested (AD-Q6_K + DSpark @ 4×512k)
 ├── Dual-RTX6000-192GB/             # 3.6 + 3.8 tested · Localmaxing · Coder-Next / Muse / Bonsai 2 / Inkling 2 Mini untested
 ├── Forge-Trinity/                  # RTX Pro 2000 16 GB + 2× RTX Pro 6000 Max-Q · LFM2.5 + Qwen3.8 + Coder-Next untested
 ├── RTX-PRO-5000-48GB/              # Qwen3.8 Q8 @ 262k untested · Inkling 2 Mini master tested · 5000 power cap
-├── M5-MacBook-Pro-48GB/            # 3.6 tested · 3.8 port untested · Inkling 2 Mini Metal untested (Q8 @ 524288)
+├── M5-MacBook-Pro-48GB/            # 3.6 tested · 3.8 port untested · Inkling 2 Mini Metal untested (AD-Q5_K @ 2×128k pre-#32808)
 ├── M1-MacBook-Pro-32GB/            # Inkling 2 Mini Metal untested (Q4 @ 131072)
 ├── M1-Max-Studio-64GB/             # Inkling 2 Mini Metal untested (1M q8/q8)
 ├── M1-Ultra-Studio-64GB/           # Bonsai 2 Metal untested (PrismML fork) · Inkling 2 Mini Metal untested (1M q8/q8)
@@ -165,9 +165,9 @@ Autarkic-LLM/
 ├── M4-MacBook-Air-24GB/
 ├── M4-Mac-Mini-16GB/
 ├── M2-Mac-Mini-16GB/
-├── Win-RTX3090-24GB/               # WSL2 · LFM2.5 untested (128k) · Bonsai 2 untested (PrismML fork) · Inkling 2 Mini untested (Q4 @ 65536)
+├── Win-RTX3090-24GB/               # WSL2 · LFM2.5 untested (128k) · Bonsai 2 untested (PrismML fork) · Inkling 2 Mini untested (AD-Q4_K + DSpark @ 2×64k)
 ├── Win-RTX4090-24GB/               # WSL2 · Qwen3.6 tested (96k) · LFM2.5 untested (128k) · Inkling 2 Mini untested (Q4 @ 98304)
-├── Win-RTX5070Ti-16GB/             # WSL2 · ASUS GeForce RTX 5070 Ti 16 GB · Inkling 2 Mini untested (Q3 @ 32768)
+├── Win-RTX5070Ti-16GB/             # WSL2 · ASUS GeForce RTX 5070 Ti 16 GB · Inkling 2 Mini untested (AD-IQ3_S @ 1×64k all-GPU + 4-bit -ot hybrid)
 └── Jetson-Orin-Nano-Super/         # Gemma 4 E2B tested · LFM2.5 tested (64k) · MiniCPM5-2B untested
 ```
 
