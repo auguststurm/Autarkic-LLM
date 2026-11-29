@@ -94,6 +94,7 @@ Use a **fresh** turboquant build (arch tag `qwen35`). For untested ports: smoke-
 | Windows RTX 4090 (WSL2) | 24 GB | CUDA | [Qwen3.6-27B UD-Q4_K_XL](https://huggingface.co/unsloth/Qwen3.6-27B-GGUF/tree/main) (96k q8/q8 Pi agent) | ✅ Tested | [guide](Win-RTX4090-24GB/Windows-RTX4090-Qwen3.6.md) |
 | Windows RTX 4090 (WSL2) | 24 GB | CUDA (sm_89) | [Inkling 2 Mini UD-Q4_K_XL](https://huggingface.co/unsloth/Inkling-2-Mini-GGUF) (98304 q8/q8, one slot, llama.cpp **master**) | ⚠️ Untested | [guide](Win-RTX4090-24GB/Windows-RTX4090-Inkling-2-Mini.md) |
 | ASUS GeForce RTX 5070 Ti (WSL2) | 16 GB GDDR7 | CUDA (sm_120) | [Inkling 2 Mini Uncensored AD-IQ3_S](https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF) (1×64k q8/q8 all-GPU, `--no-mmproj-offload`, llama.cpp **master** b12843; DSpark `n=3` & 4-bit `-ot` tail-offload presets up to `1×128k`/`2×64k`) | ⚠️ Untested | [guide](Win-RTX5070Ti-16GB/Windows-RTX5070Ti-Inkling-2-Mini.md) |
+| ASUS GeForce RTX 5070 Ti (Ubuntu Pro) | 16 GB GDDR7 | CUDA (sm_120) | [Inkling 2 Mini Uncensored AD-Q4_K](https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF) hybrid `-ot` tail `18–23` (1×64k q8/q8, 2.38 GiB free for single-GPU desktop/VS Code/Cline, `--no-mmproj-offload`, **master** b12843; `AD-IQ4_XS` 3.18 GiB free/DSpark/`2×64k` & all-GPU `AD-IQ3_XXS` alts) | ⚠️ Untested | [guide](Win-RTX5070Ti-16GB/Ubuntu-RTX5070Ti-Inkling-2-Mini.md) |
 | Windows RTX 4090 (WSL2) | 24 GB | CUDA (sm_89) | [LFM2.5-2.6B Q8_0](https://huggingface.co/LiquidAI/LFM2.5-2.6B-GGUF/tree/main) (128k q8/q8, **FA on**, `--no-mmap`) | ⚠️ Untested | [guide](Win-RTX4090-24GB/Windows-RTX4090-LFM2.5-2.6B.md) |
 | MacBook Pro M5 | 48 GB | Metal | [Qwen3.6-27B UD-Q5_K_XL](https://huggingface.co/unsloth/Qwen3.6-27B-GGUF/tree/main) (196k ctx) | ✅ Tested | [guide](M5-MacBook-Pro-48GB/M5-MacBook-Pro-Qwen3.6.md) |
 | MacBook Pro M5 | 48 GB | Metal | [Qwen3.8-27B UD-Q5_K_XL](https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/tree/main) (196k q8/q8, ported from 3.6) | ⚠️ Untested | [guide](M5-MacBook-Pro-48GB/M5-MacBook-Pro-Qwen3.8.md) |
@@ -167,7 +168,7 @@ Autarkic-LLM/
 ├── M2-Mac-Mini-16GB/
 ├── Win-RTX3090-24GB/               # WSL2 · LFM2.5 untested (128k) · Bonsai 2 untested (PrismML fork) · Inkling 2 Mini untested (AD-Q4_K + DSpark @ 2×64k)
 ├── Win-RTX4090-24GB/               # WSL2 · Qwen3.6 tested (96k) · LFM2.5 untested (128k) · Inkling 2 Mini untested (Q4 @ 98304)
-├── Win-RTX5070Ti-16GB/             # WSL2 · ASUS GeForce RTX 5070 Ti 16 GB · Inkling 2 Mini untested (AD-IQ3_S @ 1×64k all-GPU + 4-bit -ot hybrid)
+├── Win-RTX5070Ti-16GB/             # ASUS GeForce RTX 5070 Ti 16 GB · Inkling 2 Mini WSL2 & Ubuntu Pro (single-GPU desktop/Cline) untested
 └── Jetson-Orin-Nano-Super/         # Gemma 4 E2B tested · LFM2.5 tested (64k) · MiniCPM5-2B untested
 ```
 

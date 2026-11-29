@@ -292,6 +292,7 @@ pi
 
 ## See Also
 
+- Same card, native Ubuntu Pro sibling: [Ubuntu-RTX5070Ti-Inkling-2-Mini.md](Ubuntu-RTX5070Ti-Inkling-2-Mini.md)
 - Full `pi-subagents` Squad Blueprint skeleton & RTX PRO 5000 (48 GB `sm_120`) tested pin: [RTX-PRO-5000-Inkling-2-Mini.md](../RTX-PRO-5000-48GB/RTX-PRO-5000-Inkling-2-Mini.md)
 - RTX PRO 6000 Max-Q (96 GB `sm_120`) tested pin: [Dual-RTX6000-Inkling-2-Mini.md](../Dual-RTX6000-192GB/Dual-RTX6000-Inkling-2-Mini.md)
 - Windows WSL2 RTX 4090 (24 GB) Inkling 2 Mini: [Windows-RTX4090-Inkling-2-Mini.md](../Win-RTX4090-24GB/Windows-RTX4090-Inkling-2-Mini.md)
