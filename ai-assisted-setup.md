@@ -80,11 +80,16 @@ The rest is judgment:
 - (always for Qwen3.6 / Qwen3.8 agents) `--reasoning off` and `--reasoning-budget 0` so Pi gets
   message.content (prefer this over deprecated enable_thinking chat-template-kwargs alone on
   current llama-server).
-- (Muse Glimmer 30B only) Do **not** pass `--reasoning off` — it does nothing. Use `--jinja` and
-  `--chat-template-kwargs '{"reasoning_strength":"high"}'` (or low/medium/xhigh). Official
-  sampling is temp 1.0 / top_p 0.95 / top_k 64. Need llama.cpp/turboquant b10353+ (arch
-  muse-glimmer). Optional DFlash: --spec-type draft-dflash + dflash-kquant.gguf. Dual RTX
-  starting point: Dual-RTX6000-192GB/Dual-RTX6000-Muse-Glimmer.md (⚠️ untested).
+- (Muse Glimmer 1.5 30B & 1.0) Do **not** pass `--reasoning off` — it does nothing. Official
+  sampling is temp 1.0 / top_p 0.95 / top_k 64.
+  Muse Glimmer 1.5 (✅ RTX PRO 6000 tested: Dual-RTX6000-192GB/Dual-RTX6000-Muse-Glimmer-1.5.md):
+  needs upstream llama.cpp master b13499+ (#35153 vision/video + --spec-type draft-dflash2) at
+  ~/Documents/GitHub/llama.cpp-muse, reads `--reasoning-effort high` (low/medium/high/xhigh,
+  default xhigh — NOT 1.0's reasoning_strength), native 1M+ ctx, BF16 mmproj on CUDA, GPU 2 port
+  8086, Primary AtomicChat Uncensored Q8_0 + DFlash-2 Q8_0 n=7 @ 4x1M (--ctx-size 4194304
+  --parallel 4 --no-kv-unified, Pi contextWindow 1048576).
+  Muse Glimmer 1.0 (⚠️ untested: Dual-RTX6000-192GB/Dual-RTX6000-Muse-Glimmer.md): b10353+,
+  reasoning_strength, --spec-type draft-dflash.
 - (LFM2.5-2.6B only) Do **not** pass `--reasoning off` — the chat template always opens
   `<think>`. Official sampling is temp 0.1 / top_k 50 / top_p 1.0 / repeat-penalty 1.1. Pi
   skills/tools: reasoning false, no thinkingLevelMap. Keep q8/q8. Jetson Orin: 64k / 8192
@@ -184,4 +189,4 @@ MY HARDWARE:
 - Write the `models.json` it produced to **`~/.pi/agent/models.json`**, start Pi, and you're running fully offline against `http://127.0.0.1:8080/v1`.
 - **Ran this on hardware that isn't in the [table](README.md#hardware-configurations-included) yet?** Please open an issue or PR with what worked — that's how the untested configs become tested ones.
 - **Trying Qwen3.8?** Prefer the matching `*Qwen3.8.md` guide when one exists ([overview](README.md#qwen38-2026-08-14)). Dual RTX 6000 is already ✅ Tested; for other ports, smoke-test load → first decode → Pi tools, then report results. Both Dual RTX cards: [Localmaxing](Dual-RTX6000-192GB/Dual-RTX6000-Qwen3.8-localmaxing.md) (one model per GPU).
-- **Trying Muse Glimmer?** Use [Dual-RTX6000-Muse-Glimmer.md](Dual-RTX6000-192GB/Dual-RTX6000-Muse-Glimmer.md). Thinking cannot be switched off (`reasoning_strength`). Smoke-test load → first decode → Pi tools, then report results.
+- **Trying Muse Glimmer?** Prefer **1.5** ([Dual-RTX6000-Muse-Glimmer-1.5.md](Dual-RTX6000-192GB/Dual-RTX6000-Muse-Glimmer-1.5.md), ✅ tested on RTX PRO 6000, uses `reasoning_effort` + DFlash-2 on upstream `llama.cpp` `b13499+`). Sibling 1.0 guide: [Dual-RTX6000-Muse-Glimmer.md](Dual-RTX6000-192GB/Dual-RTX6000-Muse-Glimmer.md) (uses `reasoning_strength`). Thinking cannot be switched off on either.

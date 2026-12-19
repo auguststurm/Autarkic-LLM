@@ -62,13 +62,14 @@ Use a **fresh** turboquant build (arch tag `qwen35`). For untested ports: smoke-
 | --- | --- | --- | --- |
 | Dual RTX 6000 Pro Max-Q (192 GB) | CUDA | ⚠️ Untested (researched 2026-09-20) | [Dual-RTX6000-Qwen3-Coder-Next.md](Dual-RTX6000-192GB/Dual-RTX6000-Qwen3-Coder-Next.md) — Q6 @ 262k q8/q8 |
 
-### Muse Glimmer 30B (2026-08)
+### Muse Glimmer 1.5 30B (2026-12) & Muse Glimmer 1.0 (2026-08)
 
-[Muse Glimmer 30B](https://huggingface.co/unsloth/Muse-Glimmer-30B-GGUF) is Meta Superintelligence Labs’ open **~30B** dense VLM (Apache 2.0, arch `muse-glimmer`). Native context **131072** (Unsloth: up to **262144**). Needs llama.cpp **`b10353+`**. Thinking **cannot** be switched off — use `reasoning_strength`. Guide: [Dual-RTX6000-Muse-Glimmer.md](Dual-RTX6000-192GB/Dual-RTX6000-Muse-Glimmer.md).
+[Muse Glimmer 1.5 30B](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) (December 2026, Apache 2.0, arch `muse-glimmer`) keeps the 29.6B dense VLM backbone (52 layers: 39 SWA-2048 + 13 global, 2 KV heads) and upgrades native context to **1M+ (`1,048,576`)**, adds video input (`#35153`), replaces `reasoning_strength` with **`reasoning_effort`** (`low`/`medium`/`high`/`xhigh`, default `xhigh`; thinking still cannot be switched off), and pairs with **DFlash-2** (`--spec-type draft-dflash2`) on upstream llama.cpp **`master` `b13499` (`79513e8`+)**.
 
 | Machine | Backend | Status | Muse Glimmer guide |
 | --- | --- | --- | --- |
-| Dual RTX 6000 Pro Max-Q (192 GB) | CUDA | ⚠️ Untested (researched 2026-08-14) | [Dual-RTX6000-Muse-Glimmer.md](Dual-RTX6000-192GB/Dual-RTX6000-Muse-Glimmer.md) — Q8 @ 131k q8/q8 |
+| RTX PRO 6000 Blackwell Max-Q (96 GB, Forge GPU 2) | CUDA (sm_120) | ✅ **Tested** (2026-12-18, `b13499`) | [Dual-RTX6000-Muse-Glimmer-1.5.md](Dual-RTX6000-192GB/Dual-RTX6000-Muse-Glimmer-1.5.md) — Uncensored `Q8_0` + DFlash-2 `n=7` + BF16 vision @ `4×1M` (284.6 t/s agg; `8×512K` @ 328.3 t/s, `1×1M` solo up to 166.8 t/s) |
+| Dual RTX 6000 Pro Max-Q (192 GB) | CUDA | ⚠️ Untested (1.0, researched 2026-08-14) | [Dual-RTX6000-Muse-Glimmer.md](Dual-RTX6000-192GB/Dual-RTX6000-Muse-Glimmer.md) — Muse 1.0 Q8 @ 131k q8/q8 |
 
 ## Hardware Configurations Included
 
@@ -102,6 +103,7 @@ Use a **fresh** turboquant build (arch tag `qwen35`). For untested ports: smoke-
 | MacBook Pro M1 Pro | 32 GB | Metal | [Inkling 2 Mini UD-Q4_K_XL](https://huggingface.co/unsloth/Inkling-2-Mini-GGUF) (131072 q8/q8, one slot, llama.cpp **master**) | ⚠️ Untested | [guide](M1-MacBook-Pro-32GB/M1-MacBook-Pro-Inkling-2-Mini.md) |
 | RTX PRO 5000 Blackwell (Forge GPU 1) | 48 GB (48935 MiB) | CUDA (sm_120) | Qwen3.8-27B RVN Q8_0 + mmproj (262k q8/q8, `CUDA_VISIBLE_DEVICES=1`; blower cap 270 W) | ⚠️ Untested | [guide](RTX-PRO-5000-48GB/RTX-PRO-5000-Qwen3.8.md) |
 | RTX PRO 5000 Blackwell (Forge GPU 1) | 48 GB (48935 MiB) | CUDA (sm_120) | [Inkling 2 Mini Uncensored AD-Q6_K](https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF) + DSpark `n=5` (4×128k private q8/q8, llama.cpp **master** b12843, `CUDA_VISIBLE_DEVICES=1`, ubatch 512; `4×192k`/`2×256k`/`1×512k` presets + squad blueprint) | ✅ Tested | [guide](RTX-PRO-5000-48GB/RTX-PRO-5000-Inkling-2-Mini.md) |
+| RTX PRO 6000 Blackwell Max-Q (Forge GPU 2) | 96 GB (97887 MiB) | CUDA (sm_120) | [Muse Glimmer 1.5 30B Uncensored Q8_0](https://huggingface.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF) + DFlash-2 `Q8_0` `n=7` + BF16 vision (4×1M private q8/q8, llama.cpp **master** b13499, `CUDA_VISIBLE_DEVICES=2`, port 8086; `4×512K`/`8×512K` @ 328.3 t/s/`2×1M`/`1×1M` @ 166.8 t/s & `Q6_K` alts) | ✅ Tested | [guide](Dual-RTX6000-192GB/Dual-RTX6000-Muse-Glimmer-1.5.md) |
 | RTX PRO 6000 Blackwell Max-Q (Forge GPU 2) | 96 GB (97887 MiB) | CUDA (sm_120) | [Inkling 2 Mini Uncensored AD-Q6_K](https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF) + DSpark `n=3` (4×512k private q8/q8, llama.cpp **master** b12843, `CUDA_VISIBLE_DEVICES=2`, ubatch 512; `8×256k`/`2×1M`/`1×1M` presets + `Q8_0` alt) | ✅ Tested | [guide](Dual-RTX6000-192GB/Dual-RTX6000-Inkling-2-Mini.md) |
 | M1 Max Mac Studio | 64 GB | Metal | [Inkling 2 Mini Uncensored AD-Q6_K](https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF) (2×128k q8/q8, ubatch 256 on stock **master** b12843 pre-#32808; `AD-Q4_K` & DSpark `n=3` A/B; post-#32808 `2×256k`/`4×128k`/`1×1M`) | ⚠️ Untested | [guide](M1-Max-Studio-64GB/M1-Max-Studio-Inkling-2-Mini.md) |
 | M1 Ultra Mac Studio | 64 GB | Metal | [Ternary Bonsai 2 27B PQ2_0](https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf/tree/main) (262k q8/q8; PTQ1_0 A/B; **PrismML fork**) | ⚠️ Untested | [guide](M1-Ultra-Studio-64GB/M1-Ultra-Studio-Bonsai-2-27B.md) |
@@ -155,7 +157,7 @@ Autarkic-LLM/
 ├── glossary.md
 ├── AMD-7900-XTX/                   # Vulkan Qwen3.6 MTP (tested) · Bonsai 2 HIP untested · Inkling 2 Mini Vulkan untested (Q4 @ 128000)
 ├── DGX-Spark-128GB/                # 3.6 tested · 3.8 port untested · LFM2.5 untested (128k FA on) · Bonsai 2 untested · Inkling 2 Mini untested (AD-Q6_K + DSpark @ 4×512k)
-├── Dual-RTX6000-192GB/             # 3.6 + 3.8 tested · Localmaxing · Coder-Next / Muse / Bonsai 2 / Inkling 2 Mini untested
+├── Dual-RTX6000-192GB/             # 3.6 + 3.8 + Inkling 2 Mini + Muse Glimmer 1.5 tested · Localmaxing · Coder-Next / Muse 1.0 / Bonsai 2 untested
 ├── Forge-Trinity/                  # RTX Pro 2000 16 GB + 2× RTX Pro 6000 Max-Q · LFM2.5 + Qwen3.8 + Coder-Next untested
 ├── RTX-PRO-5000-48GB/              # Qwen3.8 Q8 @ 262k untested · Inkling 2 Mini master tested · 5000 power cap
 ├── M5-MacBook-Pro-48GB/            # 3.6 tested · 3.8 port untested · Inkling 2 Mini Metal untested (AD-Q5_K @ 2×128k pre-#32808)
@@ -176,6 +178,6 @@ Autarkic-LLM/
 
 This repository is intentionally pragmatic. Settings for **Tested** hardware have been validated on the physical machine; **Untested** configs are careful starting points and may need tuning. Corrections and results are welcome via issues/PRs.
 
-**Last Updated:** 2026-11-22 (Inkling 2 Mini tested on the RTX PRO 5000 at 262144, ubatch 256; other Inkling guides untested)  
+**Last Updated:** 2026-12-18 (Muse Glimmer 1.5 30B Uncensored tested on RTX PRO 6000 Max-Q GPU 2 @ `4×1M` + DFlash-2 `n=7` + BF16 vision on llama.cpp master `b13499`)  
 **Maintained by:** August Sturm  
 **License:** see [LICENSE](LICENSE)

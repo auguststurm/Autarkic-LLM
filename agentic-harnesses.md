@@ -93,22 +93,22 @@ TurboQuant **fork** ≠ must use turbo **types**. Roomier machines keep high-pre
 
 ## Muse Glimmer 30B + Pi Coding Agent
 
-> ⚠️ **Not field-tested in this repo yet.** Hardware pin: [Dual RTX 6000 Muse Glimmer](Dual-RTX6000-192GB/Dual-RTX6000-Muse-Glimmer.md). Two-limit / no-DRY / `--fit off` rules still apply. **`--reasoning off` is a no-op** on this template.
+> ✅ **Muse Glimmer 1.5 30B Uncensored tested on RTX PRO 6000 Max-Q** ([guide](Dual-RTX6000-192GB/Dual-RTX6000-Muse-Glimmer-1.5.md), 2026-12-18, `b13499` — `Q8_0` + DFlash-2 `n=7` + BF16 vision @ `4×1M`, live `ls` tool calls + `reasoning_effort` verified). Muse 1.0 pin: [Dual RTX 6000 Muse Glimmer 1.0](Dual-RTX6000-192GB/Dual-RTX6000-Muse-Glimmer.md) (⚠️ untested). Two-limit / no-DRY / `--fit off` rules still apply. **`--reasoning off` is a no-op** on both templates.
 
-Muse Glimmer is Meta’s ~30B dense VLM (arch `muse-glimmer`, llama.cpp **`b10353+`**). It is trained as a reasoning + tool model. Official docs: [Meta llama.cpp](https://dev.meta.ai/docs/muse-glimmer/llama-cpp/) · [prompting](https://dev.meta.ai/docs/muse-glimmer/prompting) · [Unsloth](https://unsloth.ai/docs/models/muse-glimmer).
+Muse Glimmer is Meta’s ~30B dense VLM (arch `muse-glimmer`; **1.5** adds 1M+ native context, video, and DFlash-2 on upstream llama.cpp **`master` `b13499+`**; 1.0 needs `b10353+`). It is trained as a reasoning + tool model. Official docs: [Meta 1.5](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) · [Meta llama.cpp](https://dev.meta.ai/docs/muse-glimmer/llama-cpp/) · [Unsloth](https://unsloth.ai/docs/models/muse-glimmer).
 
 | Prefer for Pi + Muse Glimmer | Avoid |
 | --- | --- |
 | **`--jinja`** (embedded Muse template; required for ATEM tools + reasoning split) | Skipping `--jinja`, or passing `--chat-template-file` |
-| **`--chat-template-kwargs '{"reasoning_strength":"high"}'`** (`low` / `medium` / `high` / `xhigh`) | **`--reasoning off`** — **no-op** on this template. Same for `"reasoning_effort": "none"` |
+| **1.5:** `--reasoning-effort high` (or `"reasoning_effort":"low"` / `medium` / `high` / `xhigh`; default `xhigh`). **1.0 only:** `--chat-template-kwargs '{"reasoning_strength":"high"}'` | **`--reasoning off`** — **no-op** on both templates. Using 1.0's `reasoning_strength` on 1.5 (ignored) |
 | Default server split: thinking in `reasoning_content`, answer/tools in `content` | `--reasoning-format none` (dumps thinking into `content` and confuses Pi) |
-| **`--n-predict` large enough** (Dual RTX primary **32768**) — thinking counts against the output cap | 4k–8k `maxTokens` on `high`/`xhigh` (empty `content`, `finish_reason: length`) |
-| Official sampling: **`temp 1.0`**, **`top_p 0.95`**, **`top_k 64`**, **`presence 0`**, **`repeat 1.0`** | Blindly copying the Qwen Pi row (`temp 0.6` / `top_k 20`) or Qwen instruct **presence 1.5** |
-| **`--parallel 1`** so one session gets the full `--ctx-size` | Raising `-np` without scaling `-c` (silent empty answers when a slot fills) |
+| **`--n-predict` large enough** (RTX 6000 primary **32768**) — thinking counts against the output cap | 4k–8k `maxTokens` on `high`/`xhigh` (empty `content`, `finish_reason: length`) |
+| Official sampling: **`temp 1.0`**, **`top_p 0.95`**, **`top_k 64`** | Blindly copying the Qwen Pi row (`temp 0.6` / `top_k 20`) or Qwen instruct **presence 1.5** |
+| **Multi-stream (`--parallel N --no-kv-unified`):** scale `--ctx-size` to `N × slot` and set Pi `contextWindow` to the **per-slot** size (e.g. `4×1M` → `--ctx-size 4194304`, Pi `1048576`) | Raising `-np` without scaling `-c` (silent empty answers when a slot fills), or setting Pi `contextWindow` to the combined total |
 | Leave the eom token out of custom stop lists (it is end-of-message, not end-of-turn) | Stopping on that token (collapses tool calling) |
 | **No DRY** | DRY on path-heavy tool loops ([#20837](https://github.com/ggml-org/llama.cpp/issues/20837)) |
 
-Need a **fresh** turboquant / llama.cpp (`LLM_ARCH_MUSE_GLIMMER`). Optional speed: **DFlash** (`--spec-type draft-dflash` + `dflash-kquant.gguf`), not Qwen MTP.
+Speculative decoding: **1.5** uses **DFlash-2** (`--spec-type draft-dflash2` + `dflash-Muse-Glimmer-1.5-30B-Q8_0.gguf`, `n=7` for multi-stream / `n=15` solo); 1.0 uses `--spec-type draft-dflash` + `dflash-kquant.gguf`. Vision on **1.5** requires the 1.5 `mmproj` (**BF16** on CUDA) and PR `#35153` (`b13499+`).
 
 ## LFM2.5-2.6B + Pi Coding Agent
 
