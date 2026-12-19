@@ -1,1 +1,27 @@
+# Private local machine maps (keep personal hardware out of Git)
+.aug/architectures/*.local.md
+
+# Local project Pi agent state (PI_CODING_AGENT_DIR)
+.pi/
+
+# Tool-specific AI assistant configs (use .aug/AGENTS.md instead)
+/AGENTS.md
 .claude/
+CLAUDE.md
+.codex/
+.cursor/
+.cursorrules
+.cursorignore
+.windsurf/
+.windsurfrules
+.clinerules
+.clinerules/
+.roo/
+.roorules
+.gemini/
+GEMINI.md
+.aider*
+.github/copilot-instructions.md
+
+# OS noise
+.DS_Store

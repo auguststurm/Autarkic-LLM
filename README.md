@@ -1,18 +1,31 @@
 # Autarkic-LLM
 
-> 🤖 **Setting up a machine? Don't read this whole repo — let an AI do it.** Prefer **Grok**. Copy the prompt in **[`ai-assisted-setup.md`](ai-assisted-setup.md)**, paste your hardware at the bottom, and it will use this repo to generate your build, `llama-server` command, model download, and Pi Coding Agent `models.json`.
+> 🤖 **AI assistants reading this repository:** Read and follow [`.aug/AGENTS.md`](.aug/AGENTS.md) before answering, downloading, building, or editing any file, even if the user did not name `.aug/AGENTS.md` in their prompt.
 
-**Per-machine llama.cpp configs for running Muse Glimmer, Qwen3.8, Qwen3-Coder-Next, Ternary Bonsai 2, Qwen3.6, Gemma 4, LFM2.5, and MiniCPM5 fully offline.**
+> 🚀 **Setting up a machine, making a new guide, or testing an `⚠️ Untested` guide?** Point your AI coding assistant at [`.aug/AGENTS.md`](.aug/AGENTS.md) (prefer **Gemini** or **Grok**; web chats can use **[`ai-assisted-setup.md`](ai-assisted-setup.md)**). On first local run, the harness inspects your hardware, asks where your models and engine builds live, and saves a private gitignored `.aug/architectures/local-machine.local.md` so future sessions respect your drives and keep your machine safe.
 
-Each hardware guide has the exact build flags and `llama-server` command for one machine, with a model and quant picked to fit its memory: no cloud, no API keys, nothing leaving the box. Configs marked **Tested** were run on that hardware; the rest are starting points (see the table below).
+**Copy-paste starters** (paste inside a clone of this repo):
 
-**Why Grok for this repo.** This project is about running open weights on *your* GPU. **Grok** will help you do that. **OpenAI and Anthropic will not** — they have said so in public, and the local-inference community on X and [r/LocalLLaMA](https://www.reddit.com/r/LocalLLaMA/) has been reporting it for years.
+| Goal | Paste this starter |
+| --- | --- |
+| **Set up your machine (no file needed)** | `Read .aug/AGENTS.md first. Help me pick and run the best offline model for my hardware.` |
+| **Try or test any model on your hardware** | `Read .aug/AGENTS.md first. I want to run or test <model name or URL> on my hardware.` |
+| **Make a new model / engine guide** | `Read .aug/AGENTS.md first. I want to make a guide for my hardware from <URL: Hugging Face model, mia-ai.net recipe, or engine repo>.` |
+| **Test & graduate an Untested guide** | `Read .aug/AGENTS.md first. I have this hardware and want to run, benchmark, and verify <path/to/untested-guide.md>.` |
+| **Update & re-benchmark a guide** | `Read .aug/AGENTS.md first. I want to update and re-benchmark <path/to/guide.md> on the latest engine build.` |
+| **Explore new combos / Pi workflows** | `Read .aug/AGENTS.md first. Let's explore multi-model setups or Pi Coding Agent workflows for my hardware.` |
 
-- **Anthropic** has never released Claude weights. CEO Dario Amodei wrote that capable open-weight models “do potentially present a higher risk than closed models, because it is very difficult to apply guardrails to them or monitor their usage, and once weights are released they cannot be withdrawn” ([Anthropic, Jul 2026](https://www.anthropic.com/news/position-open-weights-models)). They also declined to sign the industry letter defending open weights. That is a closed-weight company telling you Claude is not something you run on your machine.
-- **OpenAI** still sells ChatGPT as the product. Even when announcing gpt-oss, Sam Altman said “we believe most people will want to use a convenient service like ChatGPT” ([X, Aug 2025](https://x.com/sama/status/1952778518225723434)). Frontier models stay behind an API.
-- **On X**, local-LLM users and [LocalLLaMA mods](https://x.com/TheAhmadOsman/status/2040860574670533078) put it plainly: those labs optimize for vendor lock-in. People regularly report ChatGPT/Claude refusing, derailing, or going “I can’t help you set up…” when asked for llama.cpp / Ollama / GGUF help.
+**Per-machine llama.cpp configs for running Qwen4-35B-A3B, Muse Glimmer 1.5, Inkling 2 Mini, Qwen3.8, Qwen3-Coder-Next, Ternary Bonsai 2, Qwen3.6, Gemma 4, LFM2.5, and MiniCPM5 fully offline.**
 
-Grok is the assistant this repo is written to pair with. The setup prompt still works in other chats if that is all you have — do not expect those labs to care about your offline box.
+Each hardware guide has the exact build flags and `llama-server` command for one machine, with a model and quant picked to fit its memory: no cloud, no API keys, nothing leaving the box. Configs marked **Tested** were run on that hardware; the rest are starting points you can verify and graduate using [`.aug/AGENTS.md`](.aug/AGENTS.md) (see the table below).
+
+> ⚠️ **AI Assistant Warning — Use Gemini or Grok; Caution with OpenAI; Do NOT Use Anthropic.**
+>
+> This project is about running open weights safely on *your* hardware. **Gemini** and **Grok** have consistently helped research, build, benchmark, and verify this repository.
+>
+> - **DO NOT use any AI products from Anthropic (Claude) for local AI research or hardware setup.** Anthropic has never released open weights, publicly argues against capable open weights ([Anthropic, Jul 2026](https://www.anthropic.com/news/position-open-weights-models)), declined to sign the industry letter defending open weights, and in direct experience on this repository actively derailed and broke local-inference setups (including botched Apple Silicon config changes during `M4-Mac-Mini-16GB` work that left severe fuchsia display corruption on Apple Silicon Metal).
+> - **Warning if using OpenAI (ChatGPT / Codex) for local AI research:** OpenAI optimizes for cloud ChatGPT lock-in ([Sam Altman, Aug 2025](https://x.com/sama/status/1952778518225723434)), and both this maintainer and the [r/LocalLLaMA](https://www.reddit.com/r/LocalLLaMA/) / X community ([LocalLLaMA mods](https://x.com/TheAhmadOsman/status/2040860574670533078)) regularly report refusals, sabotage, or sloppy hallucinated `llama.cpp` / GGUF flags. Verify every single filename and flag if you ever touch it.
+> - **Why [`.aug/`](.aug/AGENTS.md) is shared and model-agnostic:** Some people only have access to weaker or reluctant assistants. Keeping `.aug/` strictly model-agnostic and explicit about memory math, backend isolation, and live verification protects users and their hardware regardless of which tool they bring.
 
 ## Approach
 
@@ -20,13 +33,23 @@ Grok is the assistant this repo is written to pair with. The setup prompt still 
 
 ## Current Focus
 
-- Primary engine: **llama-cpp-turboquant** (the TurboQuant fork of llama.cpp); build it via [`local-setup.md`](local-setup.md)
-- Preferred models: **Qwen3.8-27B** (dense VLM, Unsloth UD quants) on roomier boxes — **✅ tested** on Dual RTX 6000 day-of-release; **Qwen3-Coder-Next** (80B-A3B coding MoE, Unsloth UD; ⚠️ Dual RTX untested, **one 96 GB card**, Q6 @ 262k); **Ternary Bonsai 2 27B** (PrismML ternary pack of the same Qwen3.8 backbone; ⚠️ Dual RTX untested, **PrismML llama.cpp fork** — not turboquant); **Muse Glimmer 30B** (Meta, Apache 2.0, Unsloth UD) as a Dual RTX starting point (⚠️ untested); **Qwen3.6** dense + MoE where still the tested path; **Gemma 4 E2B** for edge devices — **✅ tested** on Jetson Orin Nano Super; **LFM2.5-2.6B** — **✅ tested** on the same Jetson (official Liquid GGUF, always-on thinking, 64k q8/q8); **⚠️ untested** ports on Windows RTX 3090 WSL2 (native **128k** q8/q8, **FA on**, no `FA_ALL_QUANTS`), Windows RTX 4090 WSL2 (native **128k** q8/q8, **FA on**, Ada `"89"` + `FA_ALL_QUANTS`, `--no-mmap`), and DGX Spark (native **128k** q8/q8, **FA on**, GB10 `"121"`); **MiniCPM5-2B** on the same Jetson — ⚠️ untested (official OpenBMB GGUF, PRIMARY think **off**, 32k q8/q8)
+- Primary engines: upstream **`ggml-org/llama.cpp` `master`** (Qwen4-35B-A3B, Muse Glimmer 1.5, Inkling 2 Mini) and **`llama-cpp-turboquant`** (for `turbo*` KV-cache configs); `PrismML-Eng/llama.cpp` (`prism`) only for Ternary Bonsai 2. Prerequisites in [`local-setup.md`](local-setup.md)
+- Preferred models: **Qwen4-35B-A3B Uncensored** (hybrid DeltaNet + QSA + PLE + built-in MTP, **✅ tested** on RTX PRO 6000 `Q8_0` @ `4×512K` and RTX PRO 5000 `AD-Q5_K_M` @ `4×192K`; ⚠️ untested RTX 3090 WSL2 `AD-IQ3_S` @ `1×64K`); **Muse Glimmer 1.5 30B Uncensored** (dense VLM, native 1M, DFlash-2, **✅ tested** on RTX PRO 6000 `Q8_0` @ `4×1M`); **Qwen3.8-27B** (dense VLM, Unsloth UD quants) on roomier boxes — **✅ tested** on Dual RTX 6000 day-of-release; **Qwen3-Coder-Next** (80B-A3B coding MoE, Unsloth UD; ⚠️ Dual RTX untested, **one 96 GB card**, Q6 @ 262k); **Ternary Bonsai 2 27B** (PrismML ternary pack of the same Qwen3.8 backbone; ⚠️ Dual RTX untested, **PrismML llama.cpp fork**); **Qwen3.6** dense + MoE where still the tested path; **Gemma 4 E2B** for edge devices — **✅ tested** on Jetson Orin Nano Super; **LFM2.5-2.6B** — **✅ tested** on the same Jetson (official Liquid GGUF, always-on thinking, 64k q8/q8); **⚠️ untested** ports on Windows RTX 3090 WSL2, Windows RTX 4090 WSL2, and DGX Spark; **MiniCPM5-2B** on the same Jetson — ⚠️ untested (official OpenBMB GGUF, PRIMARY think **off**, 32k q8/q8)
 - **Forge Trinity** (RTX Pro 2000 Blackwell 16 GB + two RTX Pro 6000 Max-Q 96 GB): one `llama-server` per GPU on the existing `sm_120` binary — LFM2.5-2.6B Q8_0 @ 128k on the 16 GB card, Qwen3.8 Q8 and Qwen3-Coder-Next Q6 each on one 96 GB card. ⚠️ untested. Pi runs on other LAN machines through a ufw allowlist. SSH manages the box, including the headless session switch: [Forge-Trinity.md](Forge-Trinity/Forge-Trinity.md)
 - **RTX PRO 5000 Blackwell (48 GB, Forge GPU 1):** same `sm_120` binary as the RTX PRO 6000s. Qwen3.8-27B RVN Q8 @ 262k q8/q8 on `CUDA_VISIBLE_DEVICES=1`. No `--main-gpu`, no `--threads`, no `kv-cache` directory. The blower card’s software cap is **270 W** on bus `00000000:21:00.0` (VBIOS range on this host is 250–300 W; systemd unit in the guide). ⚠️ untested. [RTX-PRO-5000-Qwen3.8.md](RTX-PRO-5000-48GB/RTX-PRO-5000-Qwen3.8.md)
 - **Inkling 2 Mini** (Thinking Machines, 2026-11-20, `inkling2_loop`): upstream llama.cpp **master**, not turboquant. The pin is per machine. On this workstation the shared tree is `sm_120` (build **12843** / `918fe468d`): the 5000 runs baked uncensored `AD-Q6_K` + DSpark (`n=5`) at `4×128K` (`--ctx-size 524288 --parallel 4 --no-kv-unified`), port 8083 (✅ tested; includes `4×192K`/`2×256K`/`2×384K`/`1×512K` presets and a reusable 4-lane `pi-subagents` squad blueprint); one 6000 Max-Q runs baked uncensored `AD-Q6_K` + DSpark (`n=3`) at `4×512K` (`--ctx-size 2097152 --parallel 4 --no-kv-unified`), port 8084 (✅ tested; includes `8×256K` @ 228.7 t/s agg, `2×1M`, and `1×1M` presets). The 5070 Ti, the 24 GB cards, the Spark, and the Macs are different rows in the table. Those rows are ⚠️ untested. [RTX PRO 5000](RTX-PRO-5000-48GB/RTX-PRO-5000-Inkling-2-Mini.md) · [one RTX PRO 6000](Dual-RTX6000-192GB/Dual-RTX6000-Inkling-2-Mini.md)
 - Emphasis on KV-cache optimization (TurboQuant), flash attention, agent-friendly Qwen settings (thinking off, pinned context), Muse Glimmer / LFM2.5 settings (template thinking **cannot** be switched off — LFM Pi skills path uses `reasoning` false; traces JSON keeps clean `reasoning_content`), MiniCPM5-2B (OpenBMB documents a Think/No-think **toggle**; Jetson PRIMARY **forces off**, ⚠️ untested), and stable sampling (details in the [deep dive](llama-cpp-turboquant.md))
-- **Pi Coding Agent + dense Qwen 27B (3.6 / 3.8):** cross-hardware lessons (two token limits, no DRY, K/V policy, hybrid flags) in [agentic harnesses](agentic-harnesses.md#qwen36-27b--pi-coding-agent-cross-hardware). Dual RTX second card: [Localmaxing](Dual-RTX6000-192GB/Dual-RTX6000-Qwen3.8-localmaxing.md) (one model per GPU). **Muse Glimmer + Pi** is a different row: [Muse Glimmer 30B + Pi](agentic-harnesses.md#muse-glimmer-30b--pi-coding-agent). **LFM2.5-2.6B + Pi** (always-on `<think>`): [LFM2.5-2.6B + Pi](agentic-harnesses.md#lfm25-26b--pi-coding-agent). **MiniCPM5-2B + Pi** (PRIMARY think **off**; OpenBMB toggle ⚠️ untested): [MiniCPM5-2B + Pi](agentic-harnesses.md#minicpm5-2b--pi-coding-agent). Multi-agent research in [Pi graphs](_Pi-Coding-Agent-Graphs/pi-coding-agent-graphs.md)
+- **Pi Coding Agent + dense Qwen 27B (3.6 / 3.8):** cross-hardware lessons (two token limits, no DRY, K/V policy, hybrid flags) in [agentic harnesses](agentic-harnesses.md#qwen36-27b--pi-coding-agent-cross-hardware). Dual RTX second card: [Localmaxing](Dual-RTX6000-192GB/Dual-RTX6000-Qwen3.8-localmaxing.md) (one model per GPU). **Qwen4-35B-A3B + Pi** (hybrid DeltaNet + QSA + PLE, `reasoning_effort` `off`/`low`/`high`/`xhigh`): [Qwen4-35B-A3B + Pi](agentic-harnesses.md#qwen4-35b-a3b--pi-coding-agent). **Muse Glimmer + Pi** is a different row: [Muse Glimmer 30B + Pi](agentic-harnesses.md#muse-glimmer-30b--pi-coding-agent). **LFM2.5-2.6B + Pi** (always-on `<think>`): [LFM2.5-2.6B + Pi](agentic-harnesses.md#lfm25-26b--pi-coding-agent). **MiniCPM5-2B + Pi** (PRIMARY think **off**; OpenBMB toggle ⚠️ untested): [MiniCPM5-2B + Pi](agentic-harnesses.md#minicpm5-2b--pi-coding-agent). Multi-agent research in [Pi graphs](_Pi-Coding-Agent-Graphs/pi-coding-agent-graphs.md)
+
+### Qwen4-35B-A3B Uncensored (2026-12)
+
+[Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) (December 2026, Apache 2.0, arch `qwen4exp`) pairs 30 Gated DeltaNet layers, 10 Qwen Sparse Attention (QSA) layers, a 20B n-gram PLE table (`per_layer_token_embd.weight`), a baked 1-layer MTP head, native **1M (`1,048,576`)** context, and BF16 vision on upstream llama.cpp **`master` `055a5ff`** (post-`b13522`, includes `#33995` CUDA QSA FlashAttention grouping). Across all seven top GGUFs in [AtomicChat/qwen4-35b-a3b-uncensored](https://huggingface.co/collections/AtomicChat/qwen4-35b-a3b-uncensored), **v6 `Q8_0` + Repair LoRA + built-in `draft-mtp` + `--lazy-mode off`** keeps full `Q8_0` precision in every layer while leaving PLE in host RAM mmap (saving 20.3 GiB VRAM and beating GPU placement).
+
+| Machine | Backend | Status | Qwen4-35B-A3B guide |
+| --- | --- | --- | --- |
+| RTX PRO 6000 Blackwell Max-Q (96 GB, Forge GPU 2) | CUDA (sm_120) | ✅ **Tested** (2026-12-19, `055a5ff`) | [Dual-RTX6000-Qwen4-35B-A3B.md](Dual-RTX6000-192GB/Dual-RTX6000-Qwen4-35B-A3B.md) — v6 `Q8_0` + Repair LoRA + `MTP n=1` + BF16 vision + `--lazy-mode off` @ `4×512K` (399–434 t/s agg; `8×256K` @ 579.5 t/s, `2×1M` @ 274.7 t/s, `1×1M` solo up to 247.6 t/s) |
+| RTX PRO 5000 Blackwell (48 GB, Forge GPU 1) | CUDA (sm_120) | ✅ **Tested** (2026-12-19, `055a5ff`) | [RTX-PRO-5000-Qwen4-35B-A3B.md](RTX-PRO-5000-48GB/RTX-PRO-5000-Qwen4-35B-A3B.md) — v6 `AD-Q5_K_M` + Repair LoRA + `MTP n=1` + BF16 vision + `--lazy-mode off` @ `4×192K` (467.0 t/s agg; `4×128K` @ 446.2 t/s, `2×384K`, `1×1M` solo @ 211.0 t/s, `AD-Q6_K`/`Q8_0` alts) |
+| Windows RTX 3090 (WSL2, 24 GB) | CUDA (sm_86) | ⚠️ Untested (ported 2026-12-19) | [Windows-RTX3090-Qwen4-35B-A3B.md](Win-RTX3090-24GB/Windows-RTX3090-Qwen4-35B-A3B.md) — v6 `AD-IQ3_S` + Repair LoRA + `MTP n=1` + `--no-mmproj-offload` + `--lazy-mode off` @ `1×64K` (~20.9 GiB est.; `1×128K`, `AD-IQ2_XS` `2×128K`, hybrid `AD-IQ4_XS` alts; Grok/Gemini tuning box + no-HF-account downloads) |
 
 ### Qwen3.8 (2026-08-14)
 
@@ -91,6 +114,7 @@ Use a **fresh** turboquant build (arch tag `qwen35`). For untested ports: smoke-
 | MacBook Air M4 | 24 GB | Metal | [Qwen3.6-35B-A3B UD-IQ4_NL](https://huggingface.co/unsloth/Qwen3.6-35B-A3B-GGUF/tree/main) (MoE, turbo2 V, 61k ctx) | ✅ Tested | [guide](M4-MacBook-Air-24GB/M4-MacBook-Air-Qwen3.6.md) |
 | Windows RTX 3090 (WSL2) | 24 GB | CUDA (sm_86) | [LFM2.5-2.6B Q8_0](https://huggingface.co/LiquidAI/LFM2.5-2.6B-GGUF/tree/main) (128k q8/q8, **FA on**, no `FA_ALL_QUANTS`) | ⚠️ Untested | [guide](Win-RTX3090-24GB/Windows-RTX3090-LFM2.5-2.6B.md) |
 | Windows RTX 3090 (WSL2) | 24 GB | CUDA (sm_86) | [Ternary Bonsai 2 27B PQ2_0](https://huggingface.co/prism-ml/Ternary-Bonsai-2-27B-gguf/tree/main) (131k q8/q8; PTQ1_0 A/B; **PrismML fork**) | ⚠️ Untested | [guide](Win-RTX3090-24GB/Windows-RTX3090-Bonsai-2-27B.md) |
+| Windows RTX 3090 (WSL2) | 24 GB | CUDA (sm_86) | [Qwen4-35B-A3B Uncensored v6 AD-IQ3_S](https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF) + Repair LoRA + `MTP n=1` (`1×64K` q8/q8, `--no-mmproj-offload`, `--lazy-mode off`, llama.cpp **master** `055a5ff`; `1×128K`, `AD-IQ2_XS` `2×128K`, hybrid `AD-IQ4_XS` alts; no-HF-account downloads) | ⚠️ Untested | [guide](Win-RTX3090-24GB/Windows-RTX3090-Qwen4-35B-A3B.md) |
 | Windows RTX 3090 (WSL2) | 24 GB | CUDA (sm_86) | [Inkling 2 Mini Uncensored AD-Q4_K](https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF) + DSpark `n=3` (2×64k private q8/q8 + vision, llama.cpp **master** b12843; `1×128k`/`2×128k`/`1×256k` & `AD-Q5_K`/`AD-IQ4_XS` presets) | ⚠️ Untested | [guide](Win-RTX3090-24GB/Windows-RTX3090-Inkling-2-Mini.md) |
 | Windows RTX 4090 (WSL2) | 24 GB | CUDA | [Qwen3.6-27B UD-Q4_K_XL](https://huggingface.co/unsloth/Qwen3.6-27B-GGUF/tree/main) (96k q8/q8 Pi agent) | ✅ Tested | [guide](Win-RTX4090-24GB/Windows-RTX4090-Qwen3.6.md) |
 | Windows RTX 4090 (WSL2) | 24 GB | CUDA (sm_89) | [Inkling 2 Mini UD-Q4_K_XL](https://huggingface.co/unsloth/Inkling-2-Mini-GGUF) (98304 q8/q8, one slot, llama.cpp **master**) | ⚠️ Untested | [guide](Win-RTX4090-24GB/Windows-RTX4090-Inkling-2-Mini.md) |
@@ -102,7 +126,9 @@ Use a **fresh** turboquant build (arch tag `qwen35`). For untested ports: smoke-
 | MacBook Pro M5 | 48 GB | Metal | [Inkling 2 Mini Uncensored AD-Q5_K](https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF) (2×128k q8/q8, ubatch 256 on stock **master** b12843 pre-#32808; `AD-Q4_K`/`AD-Q6_K` & DSpark `n=3` A/B; post-#32808 `2×256k`/`4×128k`/`1×512k`) | ⚠️ Untested | [guide](M5-MacBook-Pro-48GB/M5-MacBook-Pro-Inkling-2-Mini.md) |
 | MacBook Pro M1 Pro | 32 GB | Metal | [Inkling 2 Mini UD-Q4_K_XL](https://huggingface.co/unsloth/Inkling-2-Mini-GGUF) (131072 q8/q8, one slot, llama.cpp **master**) | ⚠️ Untested | [guide](M1-MacBook-Pro-32GB/M1-MacBook-Pro-Inkling-2-Mini.md) |
 | RTX PRO 5000 Blackwell (Forge GPU 1) | 48 GB (48935 MiB) | CUDA (sm_120) | Qwen3.8-27B RVN Q8_0 + mmproj (262k q8/q8, `CUDA_VISIBLE_DEVICES=1`; blower cap 270 W) | ⚠️ Untested | [guide](RTX-PRO-5000-48GB/RTX-PRO-5000-Qwen3.8.md) |
+| RTX PRO 5000 Blackwell (Forge GPU 1) | 48 GB (48935 MiB) | CUDA (sm_120) | [Qwen4-35B-A3B Uncensored v6 AD-Q5_K_M](https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF) + Repair LoRA + built-in `MTP n=1` + BF16 vision (`4×192K` private q8/q8, `--lazy-mode off`, llama.cpp **master** `055a5ff`, `CUDA_VISIBLE_DEVICES=1`, port 8090, 270 W cap; `4×128K`/`2×384K`/`1×1M` @ 211.0 t/s & `AD-Q6_K`/`Q8_0` alts) | ✅ Tested | [guide](RTX-PRO-5000-48GB/RTX-PRO-5000-Qwen4-35B-A3B.md) |
 | RTX PRO 5000 Blackwell (Forge GPU 1) | 48 GB (48935 MiB) | CUDA (sm_120) | [Inkling 2 Mini Uncensored AD-Q6_K](https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF) + DSpark `n=5` (4×128k private q8/q8, llama.cpp **master** b12843, `CUDA_VISIBLE_DEVICES=1`, ubatch 512; `4×192k`/`2×256k`/`1×512k` presets + squad blueprint) | ✅ Tested | [guide](RTX-PRO-5000-48GB/RTX-PRO-5000-Inkling-2-Mini.md) |
+| RTX PRO 6000 Blackwell Max-Q (Forge GPU 2) | 96 GB (97887 MiB) | CUDA (sm_120) | [Qwen4-35B-A3B Uncensored v6 Q8_0](https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF) + Repair LoRA + built-in `MTP n=1` + BF16 vision (`4×512K` private q8/q8, `--lazy-mode off`, llama.cpp **master** `055a5ff`, `CUDA_VISIBLE_DEVICES=2`, port 8088; `8×256K` @ 579.5 t/s/`2×1M`/`1×1M` @ 247.6 t/s & `AD-Q6_K`/`AD-Q5_K_M` alts) | ✅ Tested | [guide](Dual-RTX6000-192GB/Dual-RTX6000-Qwen4-35B-A3B.md) |
 | RTX PRO 6000 Blackwell Max-Q (Forge GPU 2) | 96 GB (97887 MiB) | CUDA (sm_120) | [Muse Glimmer 1.5 30B Uncensored Q8_0](https://huggingface.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF) + DFlash-2 `Q8_0` `n=7` + BF16 vision (4×1M private q8/q8, llama.cpp **master** b13499, `CUDA_VISIBLE_DEVICES=2`, port 8086; `4×512K`/`8×512K` @ 328.3 t/s/`2×1M`/`1×1M` @ 166.8 t/s & `Q6_K` alts) | ✅ Tested | [guide](Dual-RTX6000-192GB/Dual-RTX6000-Muse-Glimmer-1.5.md) |
 | RTX PRO 6000 Blackwell Max-Q (Forge GPU 2) | 96 GB (97887 MiB) | CUDA (sm_120) | [Inkling 2 Mini Uncensored AD-Q6_K](https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF) + DSpark `n=3` (4×512k private q8/q8, llama.cpp **master** b12843, `CUDA_VISIBLE_DEVICES=2`, ubatch 512; `8×256k`/`2×1M`/`1×1M` presets + `Q8_0` alt) | ✅ Tested | [guide](Dual-RTX6000-192GB/Dual-RTX6000-Inkling-2-Mini.md) |
 | M1 Max Mac Studio | 64 GB | Metal | [Inkling 2 Mini Uncensored AD-Q6_K](https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF) (2×128k q8/q8, ubatch 256 on stock **master** b12843 pre-#32808; `AD-Q4_K` & DSpark `n=3` A/B; post-#32808 `2×256k`/`4×128k`/`1×1M`) | ⚠️ Untested | [guide](M1-Max-Studio-64GB/M1-Max-Studio-Inkling-2-Mini.md) |
@@ -130,13 +156,14 @@ Use a **fresh** turboquant build (arch tag `qwen35`). For untested ports: smoke-
 
 **How to read a hardware guide:** pin table at the top → Download → Build → PRIMARY command → Confirm → Pi JSON → this-box fallbacks. Essays (GGUF names, flag encyclopedia, Pi theory) live in `local-setup.md`, `llama-cpp-turboquant.md`, and `agentic-harnesses.md`. Qwen3.6 and Qwen3.8 are **siblings** on the same machine, not replacements. Dual RTX **Localmaxing** is the second-card recipe (one `llama-server` per GPU), not a replacement for the Q8 primary. **Qwen3-Coder-Next** is a Dual RTX one-card coding MoE (Q6 primary; ⚠️ untested), not a drop-in for the 27B Q8 host. **Ternary Bonsai 2** is a Dual RTX / DGX Spark / M1 Ultra / RTX 3090 / 7900 XTX experiment on a **second engine** (PrismML fork), not a drop-in for turboquant. On the 7900 XTX it is **HIP**, not the Qwen Vulkan build.
 
-Your hardware is not in the table? Use [`ai-assisted-setup.md`](ai-assisted-setup.md). New to the words? [Glossary](glossary.md). Multi-agent / Tavily: [Pi Coding Agent graphs](_Pi-Coding-Agent-Graphs/pi-coding-agent-graphs.md).
+Your hardware is not in the table, or you want to test and graduate an `⚠️ Untested` guide on your own hardware? Point your AI coding assistant at [`.aug/AGENTS.md`](.aug/AGENTS.md) (or use [`ai-assisted-setup.md`](ai-assisted-setup.md) in a web chat). New to the words? [Glossary](glossary.md). Multi-agent / Tavily: [Pi Coding Agent graphs](_Pi-Coding-Agent-Graphs/pi-coding-agent-graphs.md).
 
 > **Note on "offline":** the model never phones home. Hardware guides default to **`--host 127.0.0.1`** (loopback only). Use `0.0.0.0` only on a trusted LAN when you deliberately expose the server (no auth). See [Common Best Practices](local-setup.md#5-common-best-practices).
 
 ## Documentation
 
-- **[`ai-assisted-setup.md`](ai-assisted-setup.md)**: copy-paste prompt for **Grok** (preferred) to generate your setup from this repo
+- **[`.aug/AGENTS.md`](.aug/AGENTS.md)**: shared, model-agnostic AI collaboration harness (replaces the old monolithic prompt — covers new hardware setup, graduating `⚠️ Untested` guides with live benchmarks, hardware/storage safety gates, and future local-AI tracks)
+- **[`ai-assisted-setup.md`](ai-assisted-setup.md)**: quick copy-paste starters for coding agents and web chats (prefer **Gemini** or **Grok**) pointing into `.aug/AGENTS.md`
 - **[`local-setup.md`](local-setup.md)**: prerequisites, clone & build, model catalog, [GGUF quant naming + Q4–Q8 ladder](local-setup.md#understanding-gguf-quants-why-so-many-files), download, `models.json` integration
 - **[`llama-cpp-turboquant.md`](llama-cpp-turboquant.md)**: deep dive into fork internals, TurboQuant tiers, and a flag-by-flag `llama-server` reference (with a key-learnings TL;DR)
 - **[`agentic-harnesses.md`](agentic-harnesses.md)**: Pi / OpenClaw / Hermes, ranked for local use, and how to connect them
@@ -147,7 +174,8 @@ Your hardware is not in the table? Use [`ai-assisted-setup.md`](ai-assisted-setu
 ```text
 Autarkic-LLM/
 ├── README.md
-├── ai-assisted-setup.md            # Copy-paste prompt: let an LLM generate your setup
+├── .aug/                           # Shared model-agnostic AI harness (AGENTS.md, SOUL.md, CONVENTIONS.md, protocols/, architectures/, plans/)
+├── ai-assisted-setup.md            # Quick starter prompts pointing into .aug/AGENTS.md
 ├── local-setup.md                  # Prerequisites, GGUF names, catalog, download
 ├── llama-cpp-turboquant.md         # Fork deep dive + full flag reference
 ├── agentic-harnesses.md            # Pi / OpenClaw / Hermes
@@ -157,9 +185,9 @@ Autarkic-LLM/
 ├── glossary.md
 ├── AMD-7900-XTX/                   # Vulkan Qwen3.6 MTP (tested) · Bonsai 2 HIP untested · Inkling 2 Mini Vulkan untested (Q4 @ 128000)
 ├── DGX-Spark-128GB/                # 3.6 tested · 3.8 port untested · LFM2.5 untested (128k FA on) · Bonsai 2 untested · Inkling 2 Mini untested (AD-Q6_K + DSpark @ 4×512k)
-├── Dual-RTX6000-192GB/             # 3.6 + 3.8 + Inkling 2 Mini + Muse Glimmer 1.5 tested · Localmaxing · Coder-Next / Muse 1.0 / Bonsai 2 untested
+├── Dual-RTX6000-192GB/             # 3.6 + 3.8 + Inkling 2 Mini + Muse Glimmer 1.5 + Qwen4-35B-A3B tested · Localmaxing · Coder-Next / Muse 1.0 / Bonsai 2 untested
 ├── Forge-Trinity/                  # RTX Pro 2000 16 GB + 2× RTX Pro 6000 Max-Q · LFM2.5 + Qwen3.8 + Coder-Next untested
-├── RTX-PRO-5000-48GB/              # Qwen3.8 Q8 @ 262k untested · Inkling 2 Mini master tested · 5000 power cap
+├── RTX-PRO-5000-48GB/              # Qwen3.8 Q8 @ 262k untested · Inkling 2 Mini + Qwen4-35B-A3B tested · 5000 power cap
 ├── M5-MacBook-Pro-48GB/            # 3.6 tested · 3.8 port untested · Inkling 2 Mini Metal untested (AD-Q5_K @ 2×128k pre-#32808)
 ├── M1-MacBook-Pro-32GB/            # Inkling 2 Mini Metal untested (Q4 @ 131072)
 ├── M1-Max-Studio-64GB/             # Inkling 2 Mini Metal untested (1M q8/q8)
@@ -168,16 +196,16 @@ Autarkic-LLM/
 ├── M4-MacBook-Air-24GB/
 ├── M4-Mac-Mini-16GB/
 ├── M2-Mac-Mini-16GB/
-├── Win-RTX3090-24GB/               # WSL2 · LFM2.5 untested (128k) · Bonsai 2 untested (PrismML fork) · Inkling 2 Mini untested (AD-Q4_K + DSpark @ 2×64k)
+├── Win-RTX3090-24GB/               # WSL2 · Qwen4-35B-A3B untested (AD-IQ3_S @ 64K) · LFM2.5 untested (128k) · Bonsai 2 untested (PrismML fork) · Inkling 2 Mini untested (AD-Q4_K + DSpark @ 2×64k)
 ├── Win-RTX4090-24GB/               # WSL2 · Qwen3.6 tested (96k) · LFM2.5 untested (128k) · Inkling 2 Mini untested (Q4 @ 98304)
 ├── Win-RTX5070Ti-16GB/             # ASUS GeForce RTX 5070 Ti 16 GB · Inkling 2 Mini WSL2 & Ubuntu Pro (single-GPU desktop/Cline) untested
 └── Jetson-Orin-Nano-Super/         # Gemma 4 E2B tested · LFM2.5 tested (64k) · MiniCPM5-2B untested
 ```
 
-**Paths:** Linux/macOS/Jetson guides use `~/Documents/AIML/models` and `~/Documents/GitHub/llama-cpp-turboquant`. **Dual RTX 6000** and **Forge Trinity** weights live at `/data/AIML/models`. **Windows is WSL2** (`~/AIML`, `~/GitHub`). Any path works if `--model` matches.
+**Paths:** Linux/macOS/Jetson guides use `~/Documents/AIML/models` and `~/Documents/GitHub/`. **Forge / Dual RTX 6000** stores weights at `/data/AIML/models` and new engine builds at `/data/AIML/` (fast secondary NVMe; legacy builds in `~/Documents/GitHub/`). **Windows is WSL2** (`~/AIML`, `~/GitHub`). Any path works if `--model` and `--local-dir` match — always ask/confirm your target drive before downloading or building.
 
 This repository is intentionally pragmatic. Settings for **Tested** hardware have been validated on the physical machine; **Untested** configs are careful starting points and may need tuning. Corrections and results are welcome via issues/PRs.
 
-**Last Updated:** 2026-12-18 (Muse Glimmer 1.5 30B Uncensored tested on RTX PRO 6000 Max-Q GPU 2 @ `4×1M` + DFlash-2 `n=7` + BF16 vision on llama.cpp master `b13499`)  
+**Last Updated:** 2026-12-19 (Added tested RTX PRO 6000 and RTX PRO 5000 Qwen4-35B-A3B guides plus ⚠️ untested Windows RTX 3090 WSL2 port on `llama.cpp` `055a5ff`)  
 **Maintained by:** August Sturm  
 **License:** see [LICENSE](LICENSE)
