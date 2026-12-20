@@ -110,6 +110,7 @@ Use a **fresh** turboquant build (arch tag `qwen35`). For untested ports: smoke-
 | Machine | Backend | Status | Muse Glimmer guide |
 | --- | --- | --- | --- |
 | RTX PRO 6000 Blackwell Max-Q (96 GB, Forge GPU 2) | CUDA (sm_120) | ✅ **Tested** (2026-12-18, `b13499`) | [Dual-RTX6000-Muse-Glimmer-1.5.md](Dual-RTX6000-192GB/Dual-RTX6000-Muse-Glimmer-1.5.md) — Uncensored `Q8_0` + DFlash-2 `n=7` + BF16 vision @ `4×1M` (284.6 t/s agg; `8×512K` @ 328.3 t/s, `1×1M` solo up to 166.8 t/s) |
+| RTX PRO 5000 Blackwell (48 GB, Forge GPU 1) | CUDA (sm_120) | ✅ **Tested** (2026-12-20, `055a5ff`) | [RTX-PRO-5000-Muse-Glimmer-1.5.md](RTX-PRO-5000-48GB/RTX-PRO-5000-Muse-Glimmer-1.5.md) — Uncensored `Q6_K` + DFlash-2 `n=7` + BF16 vision @ `4×256K` (206.2 t/s agg; `4×512K` @ 220.1 t/s, `2×1M` @ 151.1 t/s, `1×1M` solo @ 150.4 t/s, `Q8_0` alts) |
 | DGX Spark Founders Edition (128 GB) | CUDA (GB10 `sm_121`) | ⚠️ Untested (ported 2026-12-20) | [DGX-Spark-Muse-Glimmer-1.5.md](DGX-Spark-128GB/DGX-Spark-Muse-Glimmer-1.5.md) — Uncensored `Q8_0` + DFlash-2 `Q8_0` `n=7` + BF16 vision @ `2×1M` (~52.0 GiB est.; `4×1M` & `Q6_K` alts) |
 | M1 Ultra Mac Studio (64 GB; also M1/M2 Max) | Metal | ⚠️ Untested (ported 2026-12-20) | [M1-Ultra-Studio-Muse-Glimmer-1.5.md](M1-Ultra-Studio-64GB/M1-Ultra-Studio-Muse-Glimmer-1.5.md) — Uncensored `Q8_0` + BF16 vision @ `1×512K` (~36.5 GiB est.; optional DFlash-2 `Q8_0` & `Q6_K` alts) |
 | M1 Max MacBook Pro (64 GB) | Metal | ⚠️ Untested (ported 2026-12-20) | [M1-Max-MacBook-Pro-Muse-Glimmer-1.5.md](M1-Max-MacBook-Pro-64GB/M1-Max-MacBook-Pro-Muse-Glimmer-1.5.md) — Uncensored `Q6_K` + BF16 vision @ `1×512K` (~30.1 GiB est.; optional DFlash-2 `Q8_0` & `Q8_0` alts) |
@@ -163,6 +164,7 @@ Use a **fresh** turboquant build (arch tag `qwen35`). For untested ports: smoke-
 | MacBook Pro M1 Pro | 32 GB | Metal | [Muse Glimmer 1.5 30B Uncensored Q4_K_M](https://huggingface.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF) (text-only `1×128K` q8/q8, llama.cpp **master** `055a5ff`) | ⚠️ Untested | [guide](M1-MacBook-Pro-32GB/M1-MacBook-Pro-Muse-Glimmer-1.5.md) |
 | MacBook Pro M1 Pro | 32 GB | Metal | [Inkling 2 Mini UD-Q4_K_XL](https://huggingface.co/unsloth/Inkling-2-Mini-GGUF) (131072 q8/q8, one slot, llama.cpp **master**) | ⚠️ Untested | [guide](M1-MacBook-Pro-32GB/M1-MacBook-Pro-Inkling-2-Mini.md) |
 | RTX PRO 5000 Blackwell (Forge GPU 1) | 48 GB (48935 MiB) | CUDA (sm_120) | Qwen3.8-27B RVN Q8_0 + mmproj (262k q8/q8, `CUDA_VISIBLE_DEVICES=1`; blower cap 270 W) | ⚠️ Untested | [guide](RTX-PRO-5000-48GB/RTX-PRO-5000-Qwen3.8.md) |
+| RTX PRO 5000 Blackwell (Forge GPU 1) | 48 GB (48935 MiB) | CUDA (sm_120) | [Muse Glimmer 1.5 30B Uncensored Q6_K](https://huggingface.co/AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF) + DFlash-2 `Q8_0` `n=7` + BF16 vision (`4×256K` private q8/q8, llama.cpp **master** `055a5ff`, `CUDA_VISIBLE_DEVICES=1`, port 8093, 270 W cap; `4×512K` @ 220.1 t/s/`2×1M`/`1×1M` @ 150.4 t/s & `Q8_0` alts) | ✅ Tested | [guide](RTX-PRO-5000-48GB/RTX-PRO-5000-Muse-Glimmer-1.5.md) |
 | RTX PRO 5000 Blackwell (Forge GPU 1) | 48 GB (48935 MiB) | CUDA (sm_120) | [Qwen4-35B-A3B Uncensored v6 AD-Q5_K_M](https://huggingface.co/AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF) + Repair LoRA + built-in `MTP n=1` + BF16 vision (`4×192K` private q8/q8, `--lazy-mode off`, llama.cpp **master** `055a5ff`, `CUDA_VISIBLE_DEVICES=1`, port 8090, 270 W cap; `4×128K`/`2×384K`/`1×1M` @ 211.0 t/s & `AD-Q6_K`/`Q8_0` alts) | ✅ Tested | [guide](RTX-PRO-5000-48GB/RTX-PRO-5000-Qwen4-35B-A3B.md) |
 | RTX PRO 5000 Blackwell (Forge GPU 1) | 48 GB (48935 MiB) | CUDA (sm_120) | [Inkling 2 Mini Uncensored AD-Q6_K](https://huggingface.co/AtomicChat/Inkling-2-Mini-Uncensored-GGUF) + DSpark `n=5` (4×128k private q8/q8, llama.cpp **master** b12843, `CUDA_VISIBLE_DEVICES=1`, ubatch 512; `4×192k`/`2×256k`/`1×512k` presets + squad blueprint) | ✅ Tested | [guide](RTX-PRO-5000-48GB/RTX-PRO-5000-Inkling-2-Mini.md) |
 | RTX PRO 6000 Blackwell Max-Q (Forge GPU 2) | 96 GB (97887 MiB) | CUDA (sm_120) | [NemoChonk Nano 95B-A7B Uncensored MXFP4_MOE](https://huggingface.co/AtomicChat/NemoChonk-Nano-95B-A7B-Uncensored-GGUF) + BF16 vision (`4×1M` private q8/q8, llama.cpp **master** `055a5ff`, `CUDA_VISIBLE_DEVICES=2`, port 8091; `8×512K` @ 561.7 t/s/`8×256K`/`4×512K`/`2×1M`/`1×1M` `f16` KV @ 146.1 t/s) | ✅ Tested | [guide](Dual-RTX6000-192GB/Dual-RTX6000-NemoChonk-Nano.md) |
@@ -234,7 +236,7 @@ Autarkic-LLM/
 ├── DGX-Spark-128GB/                # 3.6 tested · NemoChonk Nano / Muse 1.5 / Qwen4 / 3.8 / LFM2.5 / Bonsai 2 / Inkling 2 Mini untested
 ├── Dual-RTX6000-192GB/             # 3.6 + 3.8 + Inkling 2 Mini + Muse Glimmer 1.5 + Qwen4-35B-A3B + NemoChonk Nano tested · Localmaxing · Coder-Next / Muse 1.0 / Bonsai 2 untested
 ├── Forge-Trinity/                  # RTX Pro 2000 16 GB + 2× RTX Pro 6000 Max-Q · LFM2.5 + Qwen3.8 + Coder-Next untested
-├── RTX-PRO-5000-48GB/              # Qwen3.8 Q8 @ 262k untested · Inkling 2 Mini + Qwen4-35B-A3B tested · 5000 power cap
+├── RTX-PRO-5000-48GB/              # Qwen3.8 Q8 @ 262k untested · Inkling 2 Mini + Qwen4-35B-A3B + Muse Glimmer 1.5 tested · 5000 power cap
 ├── M5-MacBook-Pro-48GB/            # 3.6 tested · Muse 1.5 / Qwen4 / 3.8 / Inkling 2 Mini Metal untested (OpenAI Enterprise guardrail on M5)
 ├── M1-MacBook-Pro-32GB/            # Muse 1.5 / Inkling 2 Mini Metal untested
 ├── M1-Max-MacBook-Pro-64GB/        # Muse 1.5 / Qwen4 / NemoChonk Nano Metal untested (400 GB/s 64 GB laptop)
@@ -254,6 +256,6 @@ Autarkic-LLM/
 
 This repository is intentionally pragmatic. Settings for **Tested** hardware have been validated on the physical machine; **Untested** configs are careful starting points and may need tuning. Corrections and results are welcome via issues/PRs.
 
-**Last Updated:** 2026-12-20 (Added tested RTX PRO 6000 NemoChonk Nano 95B-A7B guide plus ⚠️ untested rollout across M5 48 GB, M1 Max MBP 64 GB, M1 Ultra 64 GB, M1 Pro 32 GB, DGX Spark 128 GB, RTX 3090/4090/5070 Ti, and AMD 7900 XTX on `llama.cpp` `055a5ff`)  
+**Last Updated:** 2026-12-20 (Added tested RTX PRO 5000 Muse Glimmer 1.5 guide, updated `.aug/` v2.13 question & local-plan rules, plus full Qwen4 / Muse 1.5 / NemoChonk Nano lineup on `llama.cpp` `055a5ff`)  
 **Maintained by:** August Sturm  
 **License:** see [LICENSE](LICENSE)
