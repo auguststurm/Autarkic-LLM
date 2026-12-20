@@ -44,9 +44,27 @@ up reading, and helps non-native English readers follow every step without ambig
   keeping every technical claim, step, and warning strict and unambiguous.
 - Point to a file or section instead of restating it. State each fact once.
 
+## Asking Clear Questions
+
+Users of this repository range from beginners to experienced builders. Never assume the user
+knows quant codes, runtime acronyms, or internal benchmark names when asking for a decision.
+
+1. **Number questions, letter options.** Number each question (`1.`, `2.`, `3.`) and label
+   options with letters (`a)`, `b)`, `c)`) so the user can reply quickly (for example,
+   `"1a, 2b"`).
+2. **Translate jargon into plain impact.** State what each choice actually does in everyday
+   terms: disk space freed or used, memory needed, speed, quality, and what is kept or lost.
+3. **Justify every recommendation.** Mark one option `(Recommended)` only when it is truly the
+   best fit for the user's actual hardware and goal. Add one plain sentence explaining why it
+   wins so the user can verify the logic instead of guessing.
+4. **State the safe default.** If the user is unsure, explain what the safe default does so
+   they can approve with confidence.
+
 ## Quick Check Before Handoff
 
 - Every procedural step starts with a verb and holds one action.
 - Every warning states the condition before the command.
 - Sentences stay short, active, and concrete with exact units (`GB` vs `GiB`, `MiB`, `W`, `C`).
 - Technical terms stay consistent across the document.
+- Every user question uses `1.` / `a)` structure with plain-English tradeoffs and a clear reason
+  for any `(Recommended)` choice.

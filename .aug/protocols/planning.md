@@ -12,6 +12,7 @@ hardware workflows.
    runtime commits or PRs, and live hardware state (`nvidia-smi` on CUDA, `rocm-smi` on ROCm,
    Activity Monitor or `vm_stat` on macOS). Cite exact paths, commits, or repo URLs.
 3. Copy `plans/000-template.plan.md` to the next `plans/NNN-<brief-description>.plan.md`.
+   Individual plans stay local and gitignored; only `000-template.plan.md` is tracked in Git.
 4. Run the Self review. Never present an unreviewed draft.
 5. Iterate with the approver. Fold gaps directly into the affected phase and step.
 6. Stop at DRAFT. Execute only after explicit approval.

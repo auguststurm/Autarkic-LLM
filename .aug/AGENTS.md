@@ -8,7 +8,7 @@ what that mode needs.
 
 <!-- project -->
 
-- Harness: v2.12, 2026-12-19.
+- Harness: v2.13, 2026-12-20.
 - Repository: `Autarkic-LLM`, offline local LLM hardware guides, live benchmarks, runtime
   build recipes, Pi Coding Agent configs, and future local-AI tracks (fine-tuning, LoRAs,
   quantization, kernels).
@@ -58,9 +58,9 @@ runs this harness on their own machine, that user acts as the approver for their
   Status PAUSED, log it, switch to planning. Resume only on request.
 - A change is complete only when the approver confirms.
 - Approver owns: plan approval, commits and pushes (absolute), `.gitignore` entries (including
-  `.aug/architectures/*.local.md` so private machine maps stay untracked), freeing or stopping
-  active GPU processes on shared hosts, deciding Tested vs Untested scope, and final
-  verification on physical hardware.
+  `.aug/architectures/*.local.md` and `.aug/plans/*` except `000-template.plan.md` so private
+  machine maps and personal plans stay untracked), freeing or stopping active GPU processes on
+  shared hosts, deciding Tested vs Untested scope, and final verification on physical hardware.
 - Agent owns: Hugging Face, GitHub, and local source investigation; plan drafts; live builds
   and benchmarks on idle or approver-freed GPUs; guide and index edits; verification gates
   before each handoff.
@@ -75,8 +75,10 @@ runs this harness on their own machine, that user acts as the approver for their
 3. Load only that mode's files.
 4. Unclear request: ask before starting, never presume. Ask only what files, upstream sources,
    and this harness cannot answer (target hardware, storage paths for models and engines,
-   existing local checkouts, Tested vs Untested, occupied GPU, settled decision). Short
-   numbered questions, then wait. Clear request: no questions.
+   existing local checkouts, Tested vs Untested, occupied GPU, settled decision). Follow
+   `protocols/writing.md` Asking Clear Questions (numbered questions `1.`, `2.` with lettered
+   options `a)`, `b)` in plain English and a clear reason for any recommendation), then wait.
+   Clear request: no questions.
 5. Follow the loaded protocol.
 6. Mode shifts (explore, question, verify, plan, implement, pause): reload that mode's files.
 
@@ -226,6 +228,8 @@ and public guides. Single home for all writing rules: `protocols/writing.md`.
 
 - Path: `plans/NNN-<brief-description>.plan.md`. NNN is zero padded, description kebab case,
   for example `001-per-hardware-setup-split.plan.md`.
+- Local only: `.gitignore` ignores all individual plans under `plans/` and tracks only
+  `plans/000-template.plan.md`. Never commit personal plans unless the approver explicitly asks.
 - `000-template.plan.md` is the template, never a plan. Next plan: highest NNN plus one.
 - Status: `DRAFT`, `APPROVED (<date>)`, `IN PROGRESS`, `COMPLETE (<date>)`, `PAUSED (<date>)`.
 - Tracker states: `Not started`, `In progress`, `Verified`, `Complete`.
@@ -240,7 +244,8 @@ and public guides. Single home for all writing rules: `protocols/writing.md`.
 - `SOUL.md`: the why. Collaboration ethos, fire, measure, tenets, canon.
 - `architectures/`: on-demand shared maps (`repo-map.md`, `platform-safety.md`,
   `local-machine.template.md`) plus optional private `local-machine.local.md` (gitignored).
-- `plans/`: multi-phase plans tracking their own progress. `000-template.plan.md` is the shape.
+- `plans/`: local gitignored multi-phase plans tracking their own progress. Only
+  `000-template.plan.md` is tracked in Git.
 - `protocols/design.md`: truth source precedence, the Guide Design check, verification.
 - `protocols/implementation.md`: execution loop, obstacles and drift, direct changes,
   graduating Untested guides, Hardware Gate, Remote-Hardware Safety Gate, Docs Gate.
