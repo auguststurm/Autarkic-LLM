@@ -37,6 +37,7 @@ Single home for repository-wide knowledge. Hardware guides link here instead of 
 | `M5-MacBook-Pro-48GB/` | macOS / Metal | `~/Documents/AIML/models` | `~/Documents/GitHub/` | M5 Neural Accelerators; ~36 GiB default wired cap |
 | `M1-Ultra-Studio-64GB/` | macOS / Metal | `~/Documents/AIML/models` | `~/Documents/GitHub/` | Keep default `mmap`; never CUDA flags |
 | `M1-Max-Studio-64GB/` | macOS / Metal | `~/Documents/AIML/models` | `~/Documents/GitHub/` | Keep default `mmap`; never CUDA flags |
+| `M1-Max-MacBook-Pro-64GB/` | macOS / Metal | `~/Documents/AIML/models` | `~/Documents/GitHub/` | 64 GB laptop (400 GB/s, ~48 GiB wired cap); AC power recommended; keep default `mmap` |
 | `M2-Max-Studio-64GB/` | macOS / Metal | `~/Documents/AIML/models` | `~/Documents/GitHub/` | Keep default `mmap`; never CUDA flags |
 | `M1-MacBook-Pro-32GB/` | macOS / Metal | `~/Documents/AIML/models` | `~/Documents/GitHub/` | Keep default `mmap`; leave generous OS headroom |
 | `M4-MacBook-Air-24GB/` | macOS / Metal | `~/Documents/AIML/models` | `~/Documents/GitHub/` | Tight unified memory; watch display/wired headroom carefully |

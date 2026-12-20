@@ -1,6 +1,10 @@
 # Private local machine maps (keep personal hardware out of Git)
 .aug/architectures/*.local.md
 
+# Local session plans (keep only the template tracked in Git)
+.aug/plans/*
+!.aug/plans/000-template.plan.md
+
 # Local project Pi agent state (PI_CODING_AGENT_DIR)
 .pi/
 
