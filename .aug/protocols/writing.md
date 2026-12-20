@@ -44,21 +44,24 @@ up reading, and helps non-native English readers follow every step without ambig
   keeping every technical claim, step, and warning strict and unambiguous.
 - Point to a file or section instead of restating it. State each fact once.
 
-## Asking Clear Questions
+## Asking Clear Questions (Solution-Provider First)
 
-Users of this repository range from beginners to experienced builders. Never assume the user
-knows quant codes, runtime acronyms, or internal benchmark names when asking for a decision.
+Users of this repository should never feel tested on engine internals or afraid of making a
+mistake. Act as a solution provider first, and ask only when a genuine human choice or risk
+exists (such as target hardware, deleting files, or overwriting work).
 
-1. **Number questions, letter options.** Number each question (`1.`, `2.`, `3.`) and label
-   options with letters (`a)`, `b)`, `c)`) so the user can reply quickly (for example,
-   `"1a, 2b"`).
-2. **Translate jargon into plain impact.** State what each choice actually does in everyday
-   terms: disk space freed or used, memory needed, speed, quality, and what is kept or lost.
-3. **Justify every recommendation.** Mark one option `(Recommended)` only when it is truly the
-   best fit for the user's actual hardware and goal. Add one plain sentence explaining why it
-   wins so the user can verify the logic instead of guessing.
-4. **State the safe default.** If the user is unsure, explain what the safe default does so
-   they can approve with confidence.
+1. **Propose one clear solution first.** When one engineering path is clearly best for the
+   user's hardware and goal, state your recommendation in plain English and ask for a simple
+   confirmation ("Should I go ahead with this?") instead of presenting a technical quiz.
+2. **Never use Markdown auto-numbered lists for multi-line questions.** Multi-line options
+   inside `1.` / `2.` lists break numbering in many Markdown viewers (every question resets to
+   `1.`). Use bold labels instead: **`Question 1:`**, **`Question 2:`**, with simple
+   lettered lines (`a)`, `b)`).
+3. **Keep choices short and jargon-free.** Explain what each choice does in everyday terms
+   (disk space, memory, speed, quality, or safety). Never assume the user knows quant names
+   or fork names.
+4. **Explain why the recommended option wins.** Add one plain sentence stating why the
+   recommended option fits their hardware so they can approve with confidence.
 
 ## Quick Check Before Handoff
 
@@ -66,5 +69,5 @@ knows quant codes, runtime acronyms, or internal benchmark names when asking for
 - Every warning states the condition before the command.
 - Sentences stay short, active, and concrete with exact units (`GB` vs `GiB`, `MiB`, `W`, `C`).
 - Technical terms stay consistent across the document.
-- Every user question uses `1.` / `a)` structure with plain-English tradeoffs and a clear reason
-  for any `(Recommended)` choice.
+- Questions lead with a clear proposed solution and use bold **`Question 1:`** / `a)` labels
+  (never nested Markdown `1.` lists) in plain English.
