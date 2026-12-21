@@ -21,38 +21,7 @@
 
 ## 1. First-time machine setup
 
-Skip this section when `nvcc --version` already prints `release 13.2` and `hf --help` runs.
-
-**Windows (PowerShell, Admin once):** `wsl --install` (Ubuntu), reboot, confirm the Windows NVIDIA driver is current. The driver stays on Windows. The toolkit stays in Ubuntu. Packages `cuda`, `cuda-drivers`, `nvidia-driver-*`, and `nvidia-cuda-toolkit` install a Linux driver over the WSL `libcuda` stub. `nvidia-smi` inside WSL must report CUDA **13.2** or newer (driver branch R595, 595.45+).
-
-```bash
-sudo apt update
-sudo apt install -y build-essential cmake git curl ninja-build \
-  python3-full python3-pip python3-pip-whl python3-venv python3-dev
-rm -rf ~/.hf-cli
-python3 -m venv ~/.hf-cli
-~/.hf-cli/bin/python -m pip install -U pip huggingface_hub
-mkdir -p ~/.local/bin
-ln -sf ~/.hf-cli/bin/hf ~/.local/bin/hf
-export PATH="$HOME/.local/bin:$PATH"
-hf --help
-```
-
-```bash
-wget https://developer.download.nvidia.com/compute/cuda/repos/wsl-ubuntu/x86_64/cuda-keyring_1.1-1_all.deb
-sudo dpkg -i cuda-keyring_1.1-1_all.deb
-sudo apt-get update
-sudo apt-get -y install cuda-toolkit-13-2
-line='export PATH=/usr/local/cuda-13.2/bin${PATH:+:${PATH}}'
-grep -qxF "$line" ~/.bashrc || echo "$line" >> ~/.bashrc
-export PATH=/usr/local/cuda-13.2/bin${PATH:+:${PATH}}
-nvcc --version
-nvidia-smi
-```
-
-That `PATH` line is the [post-install step](https://docs.nvidia.com/cuda/archive/13.2.2/cuda-installation-guide-linux/index.html#environment-setup) for this toolkit. `LD_LIBRARY_PATH` is the runfile installer step, not this deb install. `nvcc --version` prints `release 13.2`. This card is compute capability 8.6.
-
-Models and the clone live under `~/`. A GGUF opened from `/mnt/c/...` segfaults.
+Skip this section when `nvcc --version` already prints `release 13.2` and `hf --help` runs. Full WSL2 Ubuntu, `~/.hf-cli`, `cuda-toolkit-13-2`, and ext4 rules live in [_Win-RTX3090.setup.md#prerequisites-and-safety-rules](_Win-RTX3090.setup.md#prerequisites-and-safety-rules).
 
 ## 2. Download
 
@@ -66,21 +35,7 @@ hf download LiquidAI/LFM2.5-2.6B-GGUF \
 
 ## 3. Build
 
-CUDA 13.2 is the toolkit whose headers match Ubuntu 26.04’s `noexcept` `rsqrt`. LFM2.5 head size is 64. `q8_0` / `q8_0` flash attention is in the fork’s default CUDA set.
-
-```bash
-cd ~/GitHub/llama-cpp-turboquant
-git checkout feature/turboquant-kv-cache
-git pull
-rm -rf build
-cmake -S . -B build \
-  -DCMAKE_BUILD_TYPE=Release \
-  -DGGML_CUDA=ON \
-  -DCMAKE_CUDA_ARCHITECTURES="86"
-cmake --build build --config Release -j$(nproc)
-```
-
-Fork: [TheTom/llama-cpp-turboquant](https://github.com/TheTom/llama-cpp-turboquant) (`feature/turboquant-kv-cache`). `"86"` is this card’s compute capability, the value in [llama.cpp’s build doc](https://github.com/ggml-org/llama.cpp/blob/master/docs/build.md).
+Follow [_Win-RTX3090.setup.md#upstream-master](_Win-RTX3090.setup.md#upstream-master) (`q8_0` / `q8_0` KV works natively on upstream `master`), or [_Win-RTX3090.setup.md#legacy-turboquant-fork](_Win-RTX3090.setup.md#legacy-turboquant-fork) if using `~/GitHub/llama-cpp-turboquant`. CUDA 13.2 matches Ubuntu 26.04's `noexcept` `rsqrt`.
 
 ## 4. Check the binary
 

@@ -27,18 +27,7 @@ hf download unsloth/Qwen3.6-27B-MTP-GGUF \
 
 ## Build (Vulkan)
 
-```bash
-cd ~/Documents/GitHub/llama-cpp-turboquant
-git checkout feature/turboquant-kv-cache
-git pull
-rm -rf build && mkdir build && cd build
-cmake .. -DCMAKE_BUILD_TYPE=Release \
-  -DGGML_VULKAN=ON
-cmake --build . --config Release -j$(nproc)
-cd bin && mkdir -p ./kv-cache
-```
-
-Fork: [TheTom/llama-cpp-turboquant](https://github.com/TheTom/llama-cpp-turboquant). Do not use `-DGGML_CUDA=ON` on this GPU.
+Follow [_AMD-7900-XTX.setup.md#upstream-master](_AMD-7900-XTX.setup.md#upstream-master) (Vulkan, `q8_0` / `q8_0` KV works natively on upstream `master`), or [_AMD-7900-XTX.setup.md#legacy-turboquant-fork](_AMD-7900-XTX.setup.md#legacy-turboquant-fork) if using `~/Documents/GitHub/llama-cpp-turboquant`.
 
 ## PRIMARY command
 

@@ -7,8 +7,9 @@
 > Built to help you run capable AI privately offline for real daily work: coding, research, writing, and problem-solving with zero cloud fees or accounts. Paste this prompt into **Grok** or **Gemini** web chat (do **not** use Anthropic/Claude; see [README](../README.md)) or inside a local clone of this repo:
 >
 > ```text
-> Fetch and follow these two files first (or read them from disk if inside a local clone):
+> Fetch and follow these three files first (or read them from disk if inside a local clone):
 > - https://raw.githubusercontent.com/auguststurm/Autarkic-LLM/main/.aug/AGENTS.md
+> - https://raw.githubusercontent.com/auguststurm/Autarkic-LLM/main/M1-Max-MacBook-Pro-64GB/_M1-Max-MacBook-Pro.setup.md
 > - https://raw.githubusercontent.com/auguststurm/Autarkic-LLM/main/M1-Max-MacBook-Pro-64GB/M1-Max-MacBook-Pro-Muse-Glimmer-1.5.md
 >
 > Help me set up, test, and tune this untested M1 Max MacBook Pro 64 GB (Metal) guide for
@@ -90,17 +91,7 @@ curl -L -C - -o dflash-Muse-Glimmer-1.5-30B-Q8_0.gguf \
 
 ## Build
 
-Requires upstream `ggml-org/llama.cpp` `master` **`055a5ff`+** built natively on macOS (`brew install ffmpeg` for video inputs):
-
-```bash
-mkdir -p ~/Documents/GitHub
-cd ~/Documents/GitHub
-git clone https://github.com/ggml-org/llama.cpp.git llama.cpp-muse
-cd llama.cpp-muse
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
-  -DGGML_METAL=ON
-cmake --build build --config Release -j"$(sysctl -n hw.ncpu)" --target llama-server llama-bench
-```
+Follow [_M1-Max-MacBook-Pro.setup.md#upstream-master](_M1-Max-MacBook-Pro.setup.md#upstream-master). Requires upstream `ggml-org/llama.cpp` `master` **`055a5ff`+** (`brew install ffmpeg` for video inputs).
 
 ## Server
 

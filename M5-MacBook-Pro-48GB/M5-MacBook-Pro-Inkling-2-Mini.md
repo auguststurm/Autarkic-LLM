@@ -74,39 +74,14 @@ hf download AtomicChat/Inkling-2-Mini-GGUF \
 
 ## Build
 
-Requires `ggml-org/llama.cpp` `master` at **build 12843 (`918fe468d`) or newer** (do not point at `llama-cpp-turboquant`). Key Metal merges included:
+Follow [_M5-MacBook-Pro.setup.md#upstream-master](_M5-MacBook-Pro.setup.md#upstream-master) (`~/Documents/GitHub/llama.cpp-inkling`). Requires `ggml-org/llama.cpp` `master` at **build 12843 (`918fe468d`) or newer** (do not point at `llama-cpp-turboquant`). Key Metal merges included:
 - **PR [#32947](https://github.com/ggml-org/llama.cpp/pull/32947):** chunked Metal command-buffer commits (cuts per-token CPU→GPU encoding stalls on Inkling 2's thousands of small ops).
 - **PR [#33034](https://github.com/ggml-org/llama.cpp/pull/33034):** short mat-vec lane spreading for Inkling 2 depth mix (benchmarked on M5 Max: `pp512` 888 → 1,052 t/s, `pp2048` 771 → 894 t/s).
 - **PR [#33217](https://github.com/ggml-org/llama.cpp/pull/33217) & [#33186](https://github.com/ggml-org/llama.cpp/pull/33186):** batch-independent Metal ADD chain fusion and `tau` expansion fix.
 - **PR [#32218](https://github.com/ggml-org/llama.cpp/pull/32218):** mainline DSpark speculative decoding support.
 - **Watch PR [#32808](https://github.com/ggml-org/llama.cpp/pull/32808):** already tested on M5 `fa_tensor`; once merged, pull & rebuild to drop the compute buffer ~12× and unlock the post-`#32808` presets below.
 
-```bash
-cd ~/Documents/GitHub
-gh repo clone ggml-org/llama.cpp llama.cpp-inkling
-cd llama.cpp-inkling
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
-  -DGGML_METAL=ON
-cmake --build build --config Release -j"$(sysctl -n hw.logicalcpu)" --target llama-server llama-bench
-```
-
-To update an existing checkout:
-
-```bash
-cd ~/Documents/GitHub/llama.cpp-inkling
-git switch master
-git pull --ff-only
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
-  -DGGML_METAL=ON
-cmake --build build --config Release -j"$(sysctl -n hw.logicalcpu)" --target llama-server llama-bench
-```
-
-On Apple, `GGML_METAL` and `GGML_METAL_EMBED_LIBRARY` default to `ON`; `-DCMAKE_BUILD_TYPE=Release` is required because Unix Makefiles ignore `--config`. `unknown model architecture: 'inkling2_loop'` means the checkout is too old. Confirm the Metal device before launching:
-
-```bash
-cd ~/Documents/GitHub/llama.cpp-inkling/build/bin
-./llama-server --list-devices
-```
+`unknown model architecture: 'inkling2_loop'` means the checkout is too old.
 
 ## Server
 

@@ -7,8 +7,9 @@
 > Built to help you run capable AI privately offline for real daily work: coding, research, writing, and problem-solving with zero cloud fees or accounts. Paste this prompt into **Grok** or **Gemini** web chat (do **not** use Anthropic/Claude; see [README](../README.md)) or inside a local clone of this repo:
 >
 > ```text
-> Fetch and follow these two files first (or read them from disk if inside a local clone):
+> Fetch and follow these three files first (or read them from disk if inside a local clone):
 > - https://raw.githubusercontent.com/auguststurm/Autarkic-LLM/main/.aug/AGENTS.md
+> - https://raw.githubusercontent.com/auguststurm/Autarkic-LLM/main/Win-RTX3090-24GB/_Win-RTX3090.setup.md
 > - https://raw.githubusercontent.com/auguststurm/Autarkic-LLM/main/Win-RTX3090-24GB/Windows-RTX3090-Muse-Glimmer-1.5.md
 >
 > Help me set up, test, and tune this untested RTX 3090 WSL2 guide for my exact Windows
@@ -88,18 +89,7 @@ curl -L -C - -o dflash-Muse-Glimmer-1.5-30B-Q4_0.gguf \
 
 ## Build
 
-Reuse `~/GitHub/llama.cpp-qwen4` (or `~/GitHub/llama.cpp-muse`) if already built at upstream `master` **`055a5ff`+**. Omit `GGML_CUDA_FA_ALL_QUANTS` on Ampere `sm_86`.
-
-```bash
-mkdir -p ~/GitHub
-cd ~/GitHub
-git clone https://github.com/ggml-org/llama.cpp.git llama.cpp-muse
-cd llama.cpp-muse
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
-  -DGGML_CUDA=ON \
-  -DCMAKE_CUDA_ARCHITECTURES="86"
-cmake --build build --config Release -j"$(nproc)" --target llama-server llama-bench
-```
+Follow [_Win-RTX3090.setup.md#upstream-master](_Win-RTX3090.setup.md#upstream-master) (Ampere `sm_86`, omit `GGML_CUDA_FA_ALL_QUANTS`). Requires upstream `master` **`055a5ff`+** (reuse `~/GitHub/llama.cpp-qwen4` or `~/GitHub/llama.cpp-muse` if already built).
 
 ## Server
 

@@ -26,22 +26,7 @@ hf download unsloth/gemma-4-E2B-it-GGUF \
 
 ## Build
 
-```bash
-cd ~/Documents/GitHub/llama-cpp-turboquant
-git checkout feature/turboquant-kv-cache
-git pull
-rm -rf build && mkdir build && cd build
-cmake .. -DCMAKE_BUILD_TYPE=Release \
-  -DGGML_CUDA=ON \
-  -DCMAKE_CUDA_ARCHITECTURES="87" \
-  -DGGML_CUDA_F16=ON \
-  -DLLAMA_CURL=ON \
-  -DGGML_CUDA_FA_ALL_QUANTS=ON
-cmake --build . --config Release -j$(nproc)
-cd bin && mkdir -p ./kv-cache
-```
-
-Fork: [TheTom/llama-cpp-turboquant](https://github.com/TheTom/llama-cpp-turboquant). `FA_ALL_QUANTS` lengthens compile but covers quantized KV + flash-attn.
+Follow [_Jetson-Orin-Nano-Super.setup.md#upstream-master](_Jetson-Orin-Nano-Super.setup.md#upstream-master) (`q8_0` / `q8_0` KV works natively on upstream `master`), or [_Jetson-Orin-Nano-Super.setup.md#legacy-turboquant-fork](_Jetson-Orin-Nano-Super.setup.md#legacy-turboquant-fork) if reusing `~/Documents/GitHub/llama-cpp-turboquant`.
 
 ## PRIMARY command
 

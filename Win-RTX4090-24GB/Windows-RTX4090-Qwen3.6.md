@@ -32,20 +32,7 @@ hf download unsloth/Qwen3.6-27B-GGUF \
 
 ## Build (Ada / sm_89)
 
-```bash
-cd ~/GitHub/llama-cpp-turboquant
-git checkout feature/turboquant-kv-cache && git pull
-rm -rf build && mkdir build && cd build
-cmake .. -DCMAKE_BUILD_TYPE=Release \
-  -DGGML_CUDA=ON \
-  -DCMAKE_CUDA_ARCHITECTURES="89" \
-  -DGGML_CUDA_F16=ON \
-  -DGGML_CUDA_FA_ALL_QUANTS=ON
-cmake --build . --config Release -j$(nproc)
-cd bin && mkdir -p ./kv-cache
-```
-
-Fork: [TheTom/llama-cpp-turboquant](https://github.com/TheTom/llama-cpp-turboquant). Optional turbo: `./llama-server --help | grep -A2 cache-type-v`.
+Follow [_Win-RTX4090.setup.md#upstream-master](_Win-RTX4090.setup.md#upstream-master) (`q8_0` / `q8_0` KV works natively on upstream `master`), or [_Win-RTX4090.setup.md#legacy-turboquant-fork](_Win-RTX4090.setup.md#legacy-turboquant-fork) if using `~/GitHub/llama-cpp-turboquant` or testing optional `turbo4` V.
 
 ## PRIMARY command
 

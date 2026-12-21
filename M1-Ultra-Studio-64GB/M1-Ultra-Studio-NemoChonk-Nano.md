@@ -7,8 +7,9 @@
 > Built to help you run capable AI privately offline for real daily work: coding, research, writing, and problem-solving with zero cloud fees or accounts. Paste this prompt into **Grok** or **Gemini** web chat (do **not** use Anthropic/Claude; see [README](../README.md)) or inside a local clone of this repo:
 >
 > ```text
-> Fetch and follow these two files first (or read them from disk if inside a local clone):
+> Fetch and follow these three files first (or read them from disk if inside a local clone):
 > - https://raw.githubusercontent.com/auguststurm/Autarkic-LLM/main/.aug/AGENTS.md
+> - https://raw.githubusercontent.com/auguststurm/Autarkic-LLM/main/M1-Ultra-Studio-64GB/_M1-Ultra-Studio.setup.md
 > - https://raw.githubusercontent.com/auguststurm/Autarkic-LLM/main/M1-Ultra-Studio-64GB/M1-Ultra-Studio-NemoChonk-Nano.md
 >
 > Help me set up, test, and tune this untested 64 GB Mac Studio (Metal) guide for my exact
@@ -98,24 +99,7 @@ curl -L -C - -o mmproj-NemoChonk-Nano-95B-A7B-Preview-BF16.gguf \
 
 ## Build
 
-Clone and build [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) `master` (**`055a5ff` or newer**) natively on macOS (`#35028`, `#35052`, `#35070`, and `#35206` NemoChonk support; native Metal kernels included). Do not use `llama-cpp-turboquant` or `llama.cpp-prism`. See [local-setup.md](../local-setup.md#1-prerequisites) for Xcode Command Line Tools and CMake prerequisites.
-
-```bash
-mkdir -p ~/Documents/GitHub
-cd ~/Documents/GitHub
-git clone https://github.com/ggml-org/llama.cpp.git llama.cpp-nemochonk
-cd llama.cpp-nemochonk
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
-  -DGGML_METAL=ON
-cmake --build build --config Release -j"$(sysctl -n hw.ncpu)" --target llama-server llama-bench
-```
-
-Confirm your Metal device before launching:
-
-```bash
-cd ~/Documents/GitHub/llama.cpp-nemochonk/build/bin
-./llama-server --list-devices
-```
+Follow [_M1-Ultra-Studio.setup.md#upstream-master](_M1-Ultra-Studio.setup.md#upstream-master). Requires upstream `ggml-org/llama.cpp` `master` **`055a5ff` or newer** (`#35028`, `#35052`, `#35070`, and `#35206` NemoChonk support). Do not use `llama-cpp-turboquant` or `llama.cpp-prism`.
 
 ## Server
 

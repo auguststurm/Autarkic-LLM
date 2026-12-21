@@ -81,7 +81,7 @@ hf download ggml-org/Muse-Glimmer-1.5-30B-GGUF \
 
 ## Build
 
-Reuse the shared upstream `sm_120` tree at `/data/AIML/llama.cpp-muse` (`055a5ff`+, built in [Dual-RTX6000-Muse-Glimmer-1.5.md](../Dual-RTX6000-192GB/Dual-RTX6000-Muse-Glimmer-1.5.md#build)). Video input also requires `ffmpeg` and `ffprobe` on `PATH`.
+Follow [_RTX-PRO-5000.setup.md#upstream-master](_RTX-PRO-5000.setup.md#upstream-master) (reuses `/data/AIML/llama.cpp-muse`, upstream `master` `055a5ff`+). Video input also requires `ffmpeg` and `ffprobe` on `PATH`.
 
 ## Server
 

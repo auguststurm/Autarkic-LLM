@@ -47,34 +47,7 @@ Confirm both files exist under `~/Documents/AIML/models` before building.
 
 ## Build
 
-Separate clone so a turboquant Metal tree stays untouched. `prism-b10658` or newer. Metal is the default backend on macOS in this fork; set it explicitly anyway.
-
-```bash
-cd ~/Documents/GitHub
-git clone -b prism https://github.com/PrismML-Eng/llama.cpp.git llama.cpp-prism
-cd llama.cpp-prism
-git pull
-rm -rf build && mkdir build && cd build
-cmake .. -DCMAKE_BUILD_TYPE=Release \
-  -DGGML_METAL=ON \
-  -DGGML_METAL_EMBED_LIBRARY=ON
-cmake --build . --config Release -j$(sysctl -n hw.logicalcpu)
-cd bin
-```
-
-Fork: [PrismML-Eng/llama.cpp](https://github.com/PrismML-Eng/llama.cpp) branch **`prism`**. The turboquant Metal `rnorm` shader note does **not** apply here.
-
-Confirm before debugging flags:
-
-```bash
-uname -m                  # arm64
-./llama-server --version  # prism-b10658 or higher (releases have been prism-b10709+)
-./llama-server --help | grep -E 'PTQ1|PQ2' || true
-```
-
-If load later fails with unknown type `PTQ1_0` / `PQ2_0`, you launched **turboquant** or stock llama.cpp. Check `pwd` is `~/Documents/GitHub/llama.cpp-prism/build/bin`.
-
-**Optional shortcut (prebuilt):** [PrismML macOS Apple Silicon](https://github.com/PrismML-Eng/llama.cpp/releases/latest) (`llama-prism-*-bin-macos-arm64.tar.gz`). Prefer source if the archive lags `prism`.
+Follow [_M1-Ultra-Studio.setup.md#prism-fork](_M1-Ultra-Studio.setup.md#prism-fork) (`PrismML-Eng/llama.cpp` branch `prism`, `prism-b10658` or newer, separate `~/Documents/GitHub/llama.cpp-prism` directory). If load fails with unknown type `PTQ1_0` / `PQ2_0`, confirm `pwd` is `~/Documents/GitHub/llama.cpp-prism/build/bin`.
 
 ## PRIMARY command
 

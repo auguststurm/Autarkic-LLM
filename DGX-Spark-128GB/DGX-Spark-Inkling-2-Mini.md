@@ -80,31 +80,7 @@ Always use the **504 MB mainline-format DSpark drafter** (older 402 MB drafters 
 
 ## Build
 
-Clone and build [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) `master` (**build 12843 / `918fe468d` or newer**) natively on this ARM64 Spark (`CUDA 12.9+` required for `sm_121`; DGX OS ships with CUDA 13.x). Do not copy an x86_64 binary, and do not point at `llama-cpp-turboquant` or `llama.cpp-prism`.
-
-```bash
-cd ~/Documents/GitHub
-gh repo clone ggml-org/llama.cpp llama.cpp-inkling
-cd llama.cpp-inkling
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
-  -DGGML_CUDA=ON \
-  -DCMAKE_CUDA_ARCHITECTURES="121"
-cmake --build build --config Release -j"$(nproc)" --target llama-server llama-bench
-```
-
-To update an existing checkout:
-
-```bash
-cd ~/Documents/GitHub/llama.cpp-inkling
-git switch master
-git pull --ff-only
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
-  -DGGML_CUDA=ON \
-  -DCMAKE_CUDA_ARCHITECTURES="121"
-cmake --build build --config Release -j"$(nproc)" --target llama-server llama-bench
-```
-
-`"121"` is Blackwell GB10; `ggml/src/ggml-cuda/CMakeLists.txt:96–98` rewrites it to **`121a`** (confirm `Replacing 121 in CMAKE_CUDA_ARCHITECTURES with 121a` in the configure log). Compiling specifically for `121` (not `120`) also enables build `12843`'s GB10-specific `mmq-few.cu` / `mmvq.cu` MoE and decode kernels (`ggml_cuda_highest_compiled_arch(cc) == GGML_CUDA_CC_GB10`). `-DCMAKE_BUILD_TYPE=Release` is required because Unix Makefiles ignore `--config`. `no kernel image` means the `121a` rewrite did not happen; `unknown model architecture: 'inkling2_loop'` means the checkout is too old.
+Follow [_DGX-Spark.setup.md#upstream-master](_DGX-Spark.setup.md#upstream-master) (`~/Documents/GitHub/llama.cpp-inkling`, native ARM64 `sm_121`). Requires `ggml-org/llama.cpp` `master` **build 12843 (`918fe468d`) or newer** (enables GB10 `mmq-few.cu`/`mmvq.cu` MoE kernels). `unknown model architecture: 'inkling2_loop'` means the checkout is too old.
 
 ## Server
 

@@ -80,31 +80,7 @@ Always use the **504 MB mainline-format DSpark drafter** (older 402 MB drafters 
 
 ## Build
 
-Requires `ggml-org/llama.cpp` `master` at **build 12843 (`918fe468d`) or newer** (do not point at `llama-cpp-turboquant`) and **CUDA 12.8+** inside WSL2 (`nvcc --version`). Key CUDA Blackwell merges included: `#33063` (indexed-bias CUDA FA), `#33060` + `#33186` (fused Inkling 2 CUDA ops), and `#32218` (mainline DSpark).
-
-```bash
-cd ~/GitHub
-gh repo clone ggml-org/llama.cpp llama.cpp-inkling
-cd llama.cpp-inkling
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
-  -DGGML_CUDA=ON \
-  -DCMAKE_CUDA_ARCHITECTURES="120"
-cmake --build build --config Release -j"$(nproc)" --target llama-server llama-bench
-```
-
-To update an existing checkout:
-
-```bash
-cd ~/GitHub/llama.cpp-inkling
-git switch master
-git pull --ff-only
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
-  -DGGML_CUDA=ON \
-  -DCMAKE_CUDA_ARCHITECTURES="120"
-cmake --build build --config Release -j"$(nproc)" --target llama-server llama-bench
-```
-
-`"120"` is Blackwell GB203; CMake rewrites it to `120a` (confirm `Replacing 120 in CMAKE_CUDA_ARCHITECTURES with 120a` in configure output). `-DCMAKE_BUILD_TYPE=Release` is required because Unix Makefiles ignore `--config`. `no kernel image` means the `120a` rewrite did not happen; `unknown model architecture: 'inkling2_loop'` means the checkout is too old.
+Follow [_Win-RTX5070Ti.setup.md#windows-wsl2](_Win-RTX5070Ti.setup.md#windows-wsl2) and [_Win-RTX5070Ti.setup.md#upstream-master](_Win-RTX5070Ti.setup.md#upstream-master) (`~/GitHub/llama.cpp-inkling`, Blackwell `sm_120`). Requires `ggml-org/llama.cpp` `master` at **build 12843 (`918fe468d`) or newer** (`#33063`, `#33060`, `#33186`, `#32218`) and **CUDA 12.8+** inside WSL2. `unknown model architecture: 'inkling2_loop'` means the checkout is too old.
 
 ## Server
 

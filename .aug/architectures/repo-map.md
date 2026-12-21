@@ -23,26 +23,26 @@ Single home for repository-wide knowledge. Hardware guides link here instead of 
 
 ## Hardware Directories and Path Conventions
 
-| Directory | OS / Backend | Weights Path | Engine Path | Backend / Safety Notes |
-| --- | --- | --- | --- | --- |
-| `Dual-RTX6000-192GB/` | Ubuntu / CUDA `sm_120` | `/data/AIML/models` | `/data/AIML/` (legacy in `~/Documents/GitHub/`) | Multi-GPU Blackwell 96 GB; check `local-machine.local.md` if present |
-| `RTX-PRO-5000-48GB/` | Ubuntu / CUDA `sm_120` | `/data/AIML/models` | `/data/AIML/` (legacy in `~/Documents/GitHub/`) | Multi-GPU Blackwell 48 GB; check `local-machine.local.md` if present |
-| `Forge-Trinity/` | Ubuntu / CUDA `sm_120` | `/data/AIML/models` | `/data/AIML/` (legacy in `~/Documents/GitHub/`) | Multi-server layout; check `local-machine.local.md` if present |
-| `DGX-Spark-128GB/` | ARM64 Linux / CUDA `sm_121` | `~/Documents/AIML/models` | `~/Documents/GitHub/` | GB10 unified 128 GB; build on Spark with arch `121` |
-| `Jetson-Orin-Nano-Super/` | JetPack Linux / CUDA `sm_87` | `~/Documents/AIML/models` | `~/Documents/GitHub/` | 8 GB unified; keep default `mmap` |
-| `Win-RTX3090-24GB/` | Windows WSL2 / CUDA `sm_86` | `~/AIML/models` | `~/GitHub/` | Ampere `86-real`; omit `GGML_CUDA_FA_ALL_QUANTS` |
-| `Win-RTX4090-24GB/` | Windows WSL2 / CUDA `sm_89` | `~/AIML/models` | `~/GitHub/` | Ada `89`; keep `--no-mmap` on existing tested pins |
-| `Win-RTX5070Ti-16GB/` | WSL2 or Ubuntu / CUDA `sm_120` | `~/AIML/models` or `~/Documents/AIML/models` | `~/GitHub/` or `~/Documents/GitHub/` | 16 GB VRAM; single-GPU desktop needs ~2.4 GiB free |
-| `AMD-7900-XTX/` | Linux / Vulkan (or HIP for Bonsai) | `~/Documents/AIML/models` | `~/Documents/GitHub/` | Vulkan for standard models; HIP only for PrismML Bonsai |
-| `M5-MacBook-Pro-48GB/` | macOS / Metal | `~/Documents/AIML/models` | `~/Documents/GitHub/` | M5 Neural Accelerators; ~36 GiB default wired cap |
-| `M1-Ultra-Studio-64GB/` | macOS / Metal | `~/Documents/AIML/models` | `~/Documents/GitHub/` | Keep default `mmap`; never CUDA flags |
-| `M1-Max-Studio-64GB/` | macOS / Metal | `~/Documents/AIML/models` | `~/Documents/GitHub/` | Keep default `mmap`; never CUDA flags |
-| `M1-Max-MacBook-Pro-64GB/` | macOS / Metal | `~/Documents/AIML/models` | `~/Documents/GitHub/` | 64 GB laptop (400 GB/s, ~48 GiB wired cap); AC power recommended; keep default `mmap` |
-| `M2-Max-Studio-64GB/` | macOS / Metal | `~/Documents/AIML/models` | `~/Documents/GitHub/` | Keep default `mmap`; never CUDA flags |
-| `M1-MacBook-Pro-32GB/` | macOS / Metal | `~/Documents/AIML/models` | `~/Documents/GitHub/` | Keep default `mmap`; leave generous OS headroom |
-| `M4-MacBook-Air-24GB/` | macOS / Metal | `~/Documents/AIML/models` | `~/Documents/GitHub/` | Tight unified memory; watch display/wired headroom carefully |
-| `M4-Mac-Mini-16GB/` | macOS / Metal | `~/Documents/AIML/models` | `~/Documents/GitHub/` | Tight 16 GB unified; conservative quants and contexts only |
-| `M2-Mac-Mini-16GB/` | macOS / Metal | `~/Documents/AIML/models` | `~/Documents/GitHub/` | Tight 16 GB unified; conservative quants and contexts only |
+| Directory | Setup Guide | OS / Backend | Weights Path | Engine Path | Backend / Safety Notes |
+| --- | --- | --- | --- | --- | --- |
+| `Dual-RTX6000-192GB/` | `_Dual-RTX6000.setup.md` | Ubuntu / CUDA `sm_120` | `/data/AIML/models` | `/data/AIML/` (legacy in `~/Documents/GitHub/`) | Multi-GPU Blackwell 96 GB; check `local-machine.local.md` if present |
+| `RTX-PRO-5000-48GB/` | `_RTX-PRO-5000.setup.md` | Ubuntu / CUDA `sm_120` | `/data/AIML/models` | `/data/AIML/` (legacy in `~/Documents/GitHub/`) | Multi-GPU Blackwell 48 GB; 270 W systemd cap in setup file |
+| `Forge-Trinity/` | `_Forge-Trinity.setup.md` | Ubuntu / CUDA `sm_120` | `/data/AIML/models` | `/data/AIML/` (legacy in `~/Documents/GitHub/`) | Multi-server layout; reuses `_Dual-RTX6000.setup.md` build |
+| `DGX-Spark-128GB/` | `_DGX-Spark.setup.md` | ARM64 Linux / CUDA `sm_121` | `~/Documents/AIML/models` | `~/Documents/GitHub/` | GB10 unified 128 GB; build on Spark with arch `121` |
+| `Jetson-Orin-Nano-Super/` | `_Jetson-Orin-Nano-Super.setup.md` | JetPack Linux / CUDA `sm_87` | `~/Documents/AIML/models` | `~/Documents/GitHub/` | 8 GB unified; keep default `mmap`, MAXN SUPER |
+| `Win-RTX3090-24GB/` | `_Win-RTX3090.setup.md` | Windows WSL2 / CUDA `sm_86` | `~/AIML/models` | `~/GitHub/` | Ampere `86`; omit `GGML_CUDA_FA_ALL_QUANTS` |
+| `Win-RTX4090-24GB/` | `_Win-RTX4090.setup.md` | Windows WSL2 / CUDA `sm_89` | `~/AIML/models` | `~/GitHub/` | Ada `89`; keep `--no-mmap` on existing tested pins |
+| `Win-RTX5070Ti-16GB/` | `_Win-RTX5070Ti.setup.md` | WSL2 or Ubuntu / CUDA `sm_120` | `~/AIML/models` or `~/Documents/AIML/models` | `~/GitHub/` or `~/Documents/GitHub/` | Dual-OS setup (`#windows-wsl2`, `#ubuntu-linux`); 16 GB desktop needs ~2.4 GiB free |
+| `AMD-7900-XTX/` | `_AMD-7900-XTX.setup.md` | Linux / Vulkan (or HIP for Bonsai) | `~/Documents/AIML/models` | `~/Documents/GitHub/` | Vulkan (`glslc`) primary; HIP (`gfx1100`) only for PrismML Bonsai |
+| `M5-MacBook-Pro-48GB/` | `_M5-MacBook-Pro.setup.md` | macOS / Metal | `~/Documents/AIML/models` | `~/Documents/GitHub/` | M5 Neural Accelerators escape hatch; ~36 GiB default wired cap |
+| `M1-Ultra-Studio-64GB/` | `_M1-Ultra-Studio.setup.md` | macOS / Metal | `~/Documents/AIML/models` | `~/Documents/GitHub/` | 800 GB/s; keep default `mmap`; never CUDA flags |
+| `M1-Max-Studio-64GB/` | `_M1-Max-Studio.setup.md` | macOS / Metal | `~/Documents/AIML/models` | `~/Documents/GitHub/` | 400 GB/s; keep default `mmap`; never CUDA flags |
+| `M1-Max-MacBook-Pro-64GB/` | `_M1-Max-MacBook-Pro.setup.md` | macOS / Metal | `~/Documents/AIML/models` | `~/Documents/GitHub/` | 64 GB laptop (400 GB/s, ~48 GiB wired cap); AC power recommended |
+| `M2-Max-Studio-64GB/` | `_M2-Max-Studio.setup.md` | macOS / Metal | `~/Documents/AIML/models` | `~/Documents/GitHub/` | 400 GB/s; keep default `mmap`; never CUDA flags |
+| `M1-MacBook-Pro-32GB/` | `_M1-Pro-MacBook-Pro.setup.md` | macOS / Metal | `~/Documents/AIML/models` | `~/Documents/GitHub/` | Keep default `mmap`; leave 8 to 10 GiB OS headroom |
+| `M4-MacBook-Air-24GB/` | `_M4-MacBook-Air.setup.md` | macOS / Metal | `~/Documents/AIML/models` | `~/Documents/GitHub/` | Tight unified memory; watch display/wired headroom carefully |
+| `M4-Mac-Mini-16GB/` | `_M4-Mac-Mini.setup.md` | macOS / Metal | `~/Documents/AIML/models` | `~/Documents/GitHub/` | Tight 16 GB unified; conservative quants and contexts only |
+| `M2-Mac-Mini-16GB/` | `_M2-Mac-Mini.setup.md` | macOS / Metal | `~/Documents/AIML/models` | `~/Documents/GitHub/` | Tight 16 GB unified; conservative quants and contexts only |
 
 ## Index Sync Touchpoints
 
@@ -62,6 +62,8 @@ When adding or materially updating a hardware guide, check each touchpoint in or
    - Model-specific `+ Pi Coding Agent` section (when template params, tool calling, or context
      slot behavior changes).
 4. Local and repository maps:
-   - Update `.aug/architectures/repo-map.md` if a new hardware directory is added.
+   - When adding a new hardware directory, create `<New-Dir>/_<Hardware>.setup.md` from
+     `.aug/templates/hardware-setup.template.md` first, then add its row (with Setup Guide
+     filename) to `.aug/architectures/repo-map.md`.
    - Update `.aug/architectures/local-machine.local.md` (private, untracked) if a local engine
      tree or port changed on the operator's machine.

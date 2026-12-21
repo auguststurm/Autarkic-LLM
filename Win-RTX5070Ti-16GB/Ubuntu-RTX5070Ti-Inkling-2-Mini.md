@@ -41,22 +41,7 @@ On a dedicated headless GPU (like our Ubuntu Pro RTX PRO 5000/6000 cards idling 
 
 ## Ubuntu Pro Prerequisites (Blackwell `sm_120`)
 
-Blackwell RTX 50-series GPUs **require** the **NVIDIA Open Kernel Modules** (`nvidia-driver-570-open`, `580-open`, or `595-open`; legacy closed kernel modules will not bind to GB203) and **CUDA Toolkit 12.8+** (13.x recommended). Enable *Above 4G Decoding* / *Re-Size BAR* in BIOS; if Secure Boot is on, enroll the MOK key during driver install.
-
-```bash
-# Verify open kernel driver (570+), CUDA toolkit (12.8+ / 13.x), and current desktop VRAM baseline
-nvidia-smi
-nvcc --version
-
-# Check which desktop apps are currently holding VRAM before launching llama-server
-nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv
-
-# Optional: enable persistence mode (keeps driver initialized across restarts)
-sudo nvidia-smi -pm 1
-
-# Optional: gentle power cap if the 300 W card runs loud/hot in a desktop case (e.g., 250 W)
-# sudo nvidia-smi -pl 250
-```
+Follow [_Win-RTX5070Ti.setup.md#ubuntu-linux](_Win-RTX5070Ti.setup.md#ubuntu-linux) for NVIDIA Open Kernel Modules (`570-open`+), CUDA Toolkit `12.8+`, desktop VRAM checks, persistence mode, and optional 250 W cap.
 
 ## Weights
 
@@ -96,31 +81,7 @@ Always use the **504 MB mainline-format DSpark drafter** (older 402 MB drafters 
 
 ## Build
 
-Requires `ggml-org/llama.cpp` `master` at **build 12843 (`918fe468d`) or newer** (do not point at `llama-cpp-turboquant`) and **CUDA 12.8+** (`nvcc --version`).
-
-```bash
-cd ~/Documents/GitHub
-gh repo clone ggml-org/llama.cpp llama.cpp-inkling
-cd llama.cpp-inkling
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
-  -DGGML_CUDA=ON \
-  -DCMAKE_CUDA_ARCHITECTURES="120"
-cmake --build build --config Release -j"$(nproc)" --target llama-server llama-bench
-```
-
-To update an existing checkout:
-
-```bash
-cd ~/Documents/GitHub/llama.cpp-inkling
-git switch master
-git pull --ff-only
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
-  -DGGML_CUDA=ON \
-  -DCMAKE_CUDA_ARCHITECTURES="120"
-cmake --build build --config Release -j"$(nproc)" --target llama-server llama-bench
-```
-
-`"120"` is Blackwell GB203; CMake rewrites it to **`120a`** (confirm `Replacing 120 in CMAKE_CUDA_ARCHITECTURES with 120a` in configure output). `-DCMAKE_BUILD_TYPE=Release` is required because Unix Makefiles ignore `--config`. `no kernel image` means the `120a` rewrite did not happen; `unknown model architecture: 'inkling2_loop'` means the checkout is too old.
+Follow [_Win-RTX5070Ti.setup.md#upstream-master](_Win-RTX5070Ti.setup.md#upstream-master) (`~/Documents/GitHub/llama.cpp-inkling`, Blackwell `sm_120`). Requires `ggml-org/llama.cpp` `master` at **build 12843 (`918fe468d`) or newer** and **CUDA 12.8+**. `unknown model architecture: 'inkling2_loop'` means the checkout is too old.
 
 ## Server
 

@@ -45,31 +45,7 @@ hf download AtomicChat/Inkling-2-Mini-Uncensored-GGUF \
 
 ## Build
 
-```bash
-cd ~/Documents/GitHub
-gh repo clone ggml-org/llama.cpp llama.cpp-inkling
-cd llama.cpp-inkling
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
-  -DGGML_METAL=ON
-cmake --build build --config Release -j"$(sysctl -n hw.ncpu)" --target llama-server
-```
-
-This source turns Metal on by default for macOS. The flag names that backend. The Metal library is embedded by default. If this directory is already on an older tag:
-
-```bash
-cd ~/Documents/GitHub/llama.cpp-inkling
-git switch master
-git pull --ff-only
-```
-
-`-DCMAKE_BUILD_TYPE=Release` is required because Unix Makefiles ignore `--config`. `unknown model architecture: 'inkling2_loop'` means the tree is too old.
-
-```bash
-cd ~/Documents/GitHub/llama.cpp-inkling/build/bin
-./llama-server --list-devices
-```
-
-The list should show the Apple GPU.
+Follow [_M1-Pro-MacBook-Pro.setup.md#upstream-master](_M1-Pro-MacBook-Pro.setup.md#upstream-master) (`~/Documents/GitHub/llama.cpp-inkling`). `unknown model architecture: 'inkling2_loop'` means the checkout is too old.
 
 ## Server
 

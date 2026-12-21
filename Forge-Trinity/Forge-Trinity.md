@@ -34,6 +34,8 @@ ls -lh /data/AIML/models/LFM2.5-2.6B-Q8_0.gguf \
 
 ## Binary
 
+Shared Blackwell `sm_120` build and host prep (UUID pinning, OpenSSH/UFW, headless mode): [_Forge-Trinity.setup.md](_Forge-Trinity.setup.md).
+
 ```bash
 cd ~/Documents/GitHub/llama-cpp-turboquant/build/bin
 ./llama-server --version

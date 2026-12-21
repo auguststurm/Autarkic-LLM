@@ -58,8 +58,10 @@ One line each, or `n/a`. Stop at the first answer that settles a question.
   becomes an Open Decision.
 - Implementation: a live hardware measurement or upstream behavior that disproves an assumption
   is a deviation (`protocols/implementation.md` Obstacles and drift).
-- Prefer updating a directory toward the per-hardware setup + lean model recipe split when
-  rebuilding or adding multiple models in that directory (`CONVENTIONS.md` C1 Strangler Fig).
+- Every hardware directory opens with `_<Hardware>.setup.md` (created from
+  `templates/hardware-setup.template.md` for new hardware), and every model guide stays lean
+  (created from `templates/model-guide.template.md`) linking `## Build` to the setup file
+  (`CONVENTIONS.md` C2).
 
 ## Verify
 

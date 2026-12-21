@@ -199,11 +199,11 @@ Use a **fresh** turboquant build (arch tag `qwen35`). For untested ports: smoke-
 
 ## Quick Start
 
-1. Find your row in the table. Open that guide — it is the daily recipe (download, cmake, `llama-server`, Pi `models.json`).
-2. If you have not built the engine yet, do prerequisites in [`local-setup.md`](local-setup.md), then use **that guide’s** cmake (backend/arch live there).
-3. Copy the guide’s `models.json` to **`~/.pi/agent/models.json`**. Match `contextWindow` to `--ctx-size` and `maxTokens` to `--n-predict`. [Agentic harnesses](agentic-harnesses.md).
+1. Find your hardware directory in the table above. Run its pinned **`_<Hardware>.setup.md`** once for machine prerequisites, safety guardrails, and the latest `llama.cpp` build.
+2. Open the specific model guide in that directory for exact Hugging Face weights, `llama-server` command, confirm checks, and Pi `models.json`.
+3. Copy the guide’s `models.json` to **`~/.pi/agent/models.json`**. Match `contextWindow` to per-slot context (`--ctx-size / --parallel`) and `maxTokens` to `--n-predict`. [Agentic harnesses](agentic-harnesses.md).
 
-**How to read a hardware guide:** pin table at the top → Download → Build → PRIMARY command → Confirm → Pi JSON → this-box fallbacks. Essays (GGUF names, flag encyclopedia, Pi theory) live in `local-setup.md`, `llama-cpp-turboquant.md`, and `agentic-harnesses.md`. Qwen3.6 and Qwen3.8 are **siblings** on the same machine, not replacements. Dual RTX **Localmaxing** is the second-card recipe (one `llama-server` per GPU), not a replacement for the Q8 primary. **Qwen3-Coder-Next** is a Dual RTX one-card coding MoE (Q6 primary; ⚠️ untested), not a drop-in for the 27B Q8 host. **Ternary Bonsai 2** is a Dual RTX / DGX Spark / M1 Ultra / RTX 3090 / 7900 XTX experiment on a **second engine** (PrismML fork), not a drop-in for turboquant. On the 7900 XTX it is **HIP**, not the Qwen Vulkan build.
+**How to read a hardware directory:** `_<Hardware>.setup.md` sits at the top of every hardware directory (specs, OS/backend guardrails, upstream `master` build, plus optional legacy fork notes). Each model guide stays lean: pin table → Download → Build link → Server → Confirm → Pi JSON → this-box fallbacks. Essays (GGUF names, flag encyclopedia, Pi theory) live in `local-setup.md`, `llama-cpp-turboquant.md`, and `agentic-harnesses.md`. Qwen3.6 and Qwen3.8 are **siblings** on the same machine, not replacements. Dual RTX **Localmaxing** is the second-card recipe (one `llama-server` per GPU), not a replacement for the Q8 primary. **Qwen3-Coder-Next** is a Dual RTX one-card coding MoE (Q6 primary; ⚠️ untested), not a drop-in for the 27B Q8 host. **Ternary Bonsai 2** is a Dual RTX / DGX Spark / M1 Ultra / RTX 3090 / 7900 XTX experiment on a **second engine** (PrismML fork), not a drop-in for stock `llama.cpp`. On the 7900 XTX it is **HIP**, not the Vulkan build.
 
 Your hardware is not in the table, or you want to test and graduate an `⚠️ Untested` guide on your own hardware? Point your AI coding assistant at [`.aug/AGENTS.md`](.aug/AGENTS.md) (or use [`ai-assisted-setup.md`](ai-assisted-setup.md) in a web chat). New to the words? [Glossary](glossary.md). Multi-agent / Tavily: [Pi Coding Agent graphs](_Pi-Coding-Agent-Graphs/pi-coding-agent-graphs.md).
 
@@ -218,12 +218,13 @@ Your hardware is not in the table, or you want to test and graduate an `⚠️ U
 - **[`agentic-harnesses.md`](agentic-harnesses.md)**: Pi / OpenClaw / Hermes, ranked for local use, and how to connect them
 - **[`_Pi-Coding-Agent-Graphs/pi-coding-agent-graphs.md`](_Pi-Coding-Agent-Graphs/pi-coding-agent-graphs.md)**: Pi workflows/graphs, Tavily, and the example [`search-topic-research`](_Pi-Coding-Agent-Graphs/example-skills/search-topic-research/) skill
 - **[`glossary.md`](glossary.md)**: plain-language terms + curated further reading
-- **Hardware guides**: exact per-machine build flags and `llama-server` command (linked in the table above)
+- **Per-hardware setup guides (`<Hardware-Dir>/_<Hardware>.setup.md`)**: pinned at the top of each of the 18 hardware directories with exact OS/backend guardrails and copy-paste `llama.cpp` build commands
+- **Model guides (`<Hardware-Dir>/<Hardware>-<Model>.md`)**: lean per-model recipes (weights, `llama-server` flags, presets, confirm checks, and Pi `models.json`) linked in the table above
 
 ```text
 Autarkic-LLM/
 ├── README.md
-├── .aug/                           # Shared model-agnostic AI harness (AGENTS.md, SOUL.md, CONVENTIONS.md, protocols/, architectures/, plans/)
+├── .aug/                           # Shared model-agnostic AI harness (AGENTS.md, SOUL.md, CONVENTIONS.md, protocols/, architectures/, templates/, plans/)
 ├── ai-assisted-setup.md            # Quick starter prompts pointing into .aug/AGENTS.md
 ├── local-setup.md                  # Prerequisites, GGUF names, catalog, download
 ├── llama-cpp-turboquant.md         # Fork deep dive + full flag reference
@@ -256,6 +257,6 @@ Autarkic-LLM/
 
 This repository is intentionally pragmatic. Settings for **Tested** hardware have been validated on the physical machine; **Untested** configs are careful starting points and may need tuning. Corrections and results are welcome via issues/PRs.
 
-**Last Updated:** 2026-12-20 (Added tested RTX PRO 5000 Muse Glimmer 1.5 guide, updated `.aug/` v2.13 question & local-plan rules, plus full Qwen4 / Muse 1.5 / NemoChonk Nano lineup on `llama.cpp` `055a5ff`)  
+**Last Updated:** 2026-12-20 (Extracted shared `_<Hardware>.setup.md` setup guides across all 18 hardware directories, added `.aug/templates/` for future guides and new hardware, and bumped `.aug/` harness to `v2.14`)  
 **Maintained by:** August Sturm  
 **License:** see [LICENSE](LICENSE)

@@ -7,8 +7,9 @@
 > Built to help you run capable AI privately offline for real daily work: coding, research, writing, and problem-solving with zero cloud fees or accounts. Paste this prompt into **Grok** or **Gemini** web chat (do **not** use Anthropic/Claude; see [README](../README.md)) or inside a local clone of this repo:
 >
 > ```text
-> Fetch and follow these two files first (or read them from disk if inside a local clone):
+> Fetch and follow these three files first (or read them from disk if inside a local clone):
 > - https://raw.githubusercontent.com/auguststurm/Autarkic-LLM/main/.aug/AGENTS.md
+> - https://raw.githubusercontent.com/auguststurm/Autarkic-LLM/main/DGX-Spark-128GB/_DGX-Spark.setup.md
 > - https://raw.githubusercontent.com/auguststurm/Autarkic-LLM/main/DGX-Spark-128GB/DGX-Spark-Muse-Glimmer-1.5.md
 >
 > Help me set up, test, and tune this untested DGX Spark guide for my exact machine so I can
@@ -87,18 +88,7 @@ curl -L -C - -o dflash-Muse-Glimmer-1.5-30B-Q8_0.gguf \
 
 ## Build
 
-Reuse any existing ARM64 `sm_121` upstream `llama.cpp` `master` **`055a5ff`+** checkout on this Spark (never copy x86_64 or `sm_120` binaries):
-
-```bash
-mkdir -p ~/Documents/GitHub
-cd ~/Documents/GitHub
-git clone https://github.com/ggml-org/llama.cpp.git llama.cpp-muse
-cd llama.cpp-muse
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
-  -DGGML_CUDA=ON \
-  -DCMAKE_CUDA_ARCHITECTURES="121"
-cmake --build build --config Release -j"$(nproc)" --target llama-server llama-bench
-```
+Follow [_DGX-Spark.setup.md#upstream-master](_DGX-Spark.setup.md#upstream-master) (native ARM64 `sm_121`). Requires upstream `ggml-org/llama.cpp` `master` **`055a5ff`+** (reuse `~/Documents/GitHub/llama.cpp-muse` if already built).
 
 ## Server
 

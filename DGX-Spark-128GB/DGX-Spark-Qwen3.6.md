@@ -28,19 +28,7 @@ hf download unsloth/Qwen3.6-27B-GGUF \
 
 ## Build
 
-```bash
-cd ~/Documents/GitHub/llama-cpp-turboquant
-git checkout feature/turboquant-kv-cache
-git pull
-rm -rf build && mkdir build && cd build
-cmake .. -DCMAKE_BUILD_TYPE=Release \
-  -DGGML_CUDA=ON \
-  -DCMAKE_CUDA_ARCHITECTURES="121"
-cmake --build . --config Release -j$(nproc)
-cd bin && mkdir -p ./kv-cache
-```
-
-Fork: [TheTom/llama-cpp-turboquant](https://github.com/TheTom/llama-cpp-turboquant). GB10 = CC 12.1. Confirm turbo: `./llama-server --help | grep -A2 cache-type-v`.
+Follow [_DGX-Spark.setup.md#legacy-turboquant-fork](_DGX-Spark.setup.md#legacy-turboquant-fork) (required while PRIMARY passes `--cache-type-v turbo4`), or [_DGX-Spark.setup.md#upstream-master](_DGX-Spark.setup.md#upstream-master) if switching to `q8_0` / `q8_0` KV.
 
 ## PRIMARY command
 

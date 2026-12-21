@@ -38,27 +38,15 @@ On this box: **Q8** primary. Q6 (~26.3 GB) / Q5 (~21.8 GB) / Q4 (~15.9 GB) all f
 
 ## Build
 
-```bash
-cd ~/Documents/GitHub/llama-cpp-turboquant
-git checkout feature/turboquant-kv-cache
-git pull
-rm -rf build && mkdir build && cd build
-cmake .. -DCMAKE_BUILD_TYPE=Release \
-  -DGGML_CUDA=ON \
-  -DCMAKE_CUDA_ARCHITECTURES="120"
-cmake --build . --config Release -j$(nproc)
-cd bin && mkdir -p ./kv-cache
-```
+Follow [_Dual-RTX6000.setup.md#upstream-master](_Dual-RTX6000.setup.md#upstream-master) (`b10353+` loads this GGUF natively with `q8_0` / `q8_0` KV) or [_Dual-RTX6000.setup.md#legacy-turboquant-fork](_Dual-RTX6000.setup.md#legacy-turboquant-fork) if using `~/Documents/GitHub/llama-cpp-turboquant`.
 
-Fork: [TheTom/llama-cpp-turboquant](https://github.com/TheTom/llama-cpp-turboquant). Confirm before debugging flags:
+Confirm model and optional DFlash support before debugging flags:
 
 ```bash
 ./llama-server --version          # 10353 or higher (this box has been 10465+)
 grep -c LLM_ARCH_MUSE_GLIMMER ../../src/llama-arch.cpp   # expect >= 1
 ./llama-server --help | grep -i spec-type               # need draft-dflash for optional DFlash
 ```
-
-Stock llama.cpp `b10353+` also loads this GGUF with `q8_0`/`q8_0`; it will reject `turbo*` cache types.
 
 ## PRIMARY command
 

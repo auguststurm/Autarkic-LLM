@@ -48,34 +48,7 @@ Confirm both files exist under `~/Documents/AIML/models` before building.
 
 ## Build (HIP / ROCm)
 
-Separate clone so a turboquant Vulkan tree stays untouched. `prism-b10658` or newer. Needs the ROCm toolkit (`hipcc`).
-
-```bash
-cd ~/Documents/GitHub
-git clone -b prism https://github.com/PrismML-Eng/llama.cpp.git llama.cpp-prism
-cd llama.cpp-prism
-git pull
-rm -rf build && mkdir build && cd build
-cmake .. -DCMAKE_BUILD_TYPE=Release \
-  -DGGML_HIP=ON \
-  -DAMDGPU_TARGETS="gfx1100"
-cmake --build . --config Release -j$(nproc)
-cd bin
-```
-
-Fork: [PrismML-Eng/llama.cpp](https://github.com/PrismML-Eng/llama.cpp) branch **`prism`**. `"gfx1100"` is Navi 31 (7900 XTX), not a CUDA sm. Omit `-DAMDGPU_TARGETS` to autodetect. **Do not** add `-DGGML_CUDA=ON` or `-DGGML_VULKAN=ON` to this HIP build.
-
-Confirm before debugging flags:
-
-```bash
-./llama-server --version          # prism-b10658 or higher (releases have been prism-b10709+)
-./llama-server --help | grep -E 'PTQ1|PQ2' || true
-./llama-server --list-devices     # expect a ROCm/HIP GPU, not CPU-only
-```
-
-If load later fails with unknown type `PTQ1_0` / `PQ2_0`, you launched **turboquant** or stock llama.cpp. Check `pwd` is `~/Documents/GitHub/llama.cpp-prism/build/bin`.
-
-**Optional shortcut (prebuilt):** [PrismML Ubuntu x64 ROCm 7.2](https://github.com/PrismML-Eng/llama.cpp/releases/latest) (`llama-prism-*-bin-ubuntu-rocm-7.2-x64.tar.gz`). Match the ROCm major on the box.
+Follow [_AMD-7900-XTX.setup.md#prism-fork](_AMD-7900-XTX.setup.md#prism-fork) (`PrismML-Eng/llama.cpp` branch `prism`, `-DGGML_HIP=ON -DAMDGPU_TARGETS="gfx1100"`, `prism-b10658` or newer, separate `~/Documents/GitHub/llama.cpp-prism` directory). If load fails with unknown type `PTQ1_0` / `PQ2_0`, confirm `pwd` is `~/Documents/GitHub/llama.cpp-prism/build/bin`.
 
 ## PRIMARY command
 

@@ -100,31 +100,7 @@ hf download ggml-org/Muse-Glimmer-1.5-30B-GGUF \
 
 ## Build
 
-Separate upstream `sm_120` tree on the fast secondary NVMe (`/data/AIML/llama.cpp-muse`) so the tested Inkling `12843` tree (`~/Documents/GitHub/llama.cpp-inkling`) stays untouched and new builds stay off the system drive. Requires **upstream `master` `b13499` (`79513e8`) or newer** (includes PR [#35153](https://github.com/ggml-org/llama.cpp/pull/35153) `b4db4ebf88c5` for Muse Glimmer 1.5 `ij` vision/video, `draft-dflash2`, and `#35118` strided attention output gate).
-
-```bash
-cd /data/AIML
-gh repo clone ggml-org/llama.cpp llama.cpp-muse
-cd llama.cpp-muse
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
-  -DGGML_CUDA=ON \
-  -DCMAKE_CUDA_ARCHITECTURES="120"
-cmake --build build --config Release -j"$(nproc)" --target llama-server llama-bench
-```
-
-To update an existing checkout:
-
-```bash
-cd /data/AIML/llama.cpp-muse
-git switch master
-git pull --ff-only
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
-  -DGGML_CUDA=ON \
-  -DCMAKE_CUDA_ARCHITECTURES="120"
-cmake --build build --config Release -j"$(nproc)" --target llama-server llama-bench
-```
-
-CMake rewrites `"120"` to `120a` (`Replacing 120 in CMAKE_CUDA_ARCHITECTURES with 120a`) and compiles FlashAttention kernels for `f16`, `bf16`, `q8_0`, `q4_0`, and `f8_e4m3`. Built on this workstation with CUDA 13.5 (`nvcc` 13.5.79, GCC 15.2.0) and driver `595.112.07`. The same `/data/AIML/llama.cpp-muse` tree also runs [Qwen4-35B-A3B](Dual-RTX6000-Qwen4-35B-A3B.md) once updated to `055a5ff`+. Video inputs additionally require `ffmpeg` and `ffprobe` on `PATH`.
+Follow [_Dual-RTX6000.setup.md#upstream-master](_Dual-RTX6000.setup.md#upstream-master) (`/data/AIML/llama.cpp-muse`). Requires **upstream `master` `b13499` (`79513e8`) or newer** (includes PR [#35153](https://github.com/ggml-org/llama.cpp/pull/35153) `b4db4ebf88c5` for Muse Glimmer 1.5 `ij` vision/video, `draft-dflash2`, and `#35118` strided attention output gate). Built on CUDA 13.5 (`nvcc` 13.5.79, GCC 15.2.0) and driver `595.112.07`. The same tree also runs [Qwen4-35B-A3B](Dual-RTX6000-Qwen4-35B-A3B.md) once updated to `055a5ff`+. Video inputs also require `ffmpeg` and `ffprobe` on `PATH`.
 
 ## Server
 

@@ -58,7 +58,11 @@ re-benchmarking one existing guide, or making targeted documentation fixes.
   cascade edits into unrelated guides or other hardware directories.
 - For `✅ Tested` local guides: run the Hardware Verification Gate.
 - For `⚠️ Untested` community guides: run the Remote-Hardware Safety Gate.
-- Write or update the guide and sync affected index files (`CONVENTIONS.md` C7).
+- Verify the target hardware directory has its `_<Hardware>.setup.md` file (for brand-new
+  hardware, create `_<Hardware>.setup.md` from `.aug/templates/hardware-setup.template.md`
+  first). Author the lean model guide from `.aug/templates/model-guide.template.md`, linking
+  `## Build` to `_<Hardware>.setup.md#<anchor>`, and sync affected index files
+  (`CONVENTIONS.md` C2, C7).
 - Run the Docs and Cross-Ref Gate, apply any small or medium `.aug/` optimizations and list
   any major `.aug/` proposals (`AGENTS.md` Harness evolution), then hand off cleanly.
 - If work expands past one guide into a multi-directory rollout, structural refactor, or a new
@@ -143,11 +147,12 @@ Required for every `⚠️ Untested` guide written for hardware not physically i
 4. Safe smoke-test ladder: structure the guide's Confirm section to verify load -> first decode
    -> tool call at the safe baseline before trying stretch context or optional drafters.
 5. Untested priming and no-account downloads: include a copy-paste **"Tune This Guide with
-   Grok or Gemini"** box with exact raw GitHub URLs for `.aug/AGENTS.md` and the guide (so
-   Grok/Gemini web chats fetch them directly and guide the user with short read-only check
-   commands like `nvidia-smi` and `free -h`), frame the goal around real offline human work,
-   and provide anonymous `hf download` and `curl -L -C -` download commands for public ungated
-   repos (plus a 1-line note on creating a free optional HF account if rate-limited).
+   Grok or Gemini"** box with exact raw GitHub URLs for `.aug/AGENTS.md`,
+   `_<Hardware>.setup.md`, and the guide (so Grok/Gemini web chats fetch all three files
+   directly and guide the user with short read-only check commands like `nvidia-smi` and
+   `free -h`), frame the goal around real offline human work, and provide anonymous
+   `hf download` and `curl -L -C -` download commands for public ungated repos (plus a 1-line
+   note on creating a free optional HF account if rate-limited).
 6. Feedback hook: include a short checklist of what a tester should report back (hardware
    revision, benchmark speed, memory used, tool-call pass) or note that they can run
    `.aug/AGENTS.md` to verify and graduate the guide directly.
@@ -156,7 +161,9 @@ Required for every `⚠️ Untested` guide written for hardware not physically i
 
 Required before every handoff (Tested and Untested alike).
 
-1. Filenames and links: every HF file, local path, and relative Markdown link resolves.
+1. Filenames, setup links, and cross-references: every HF file, local path, relative Markdown
+   link, and `#anchor` resolves; model guides link `## Build` to `_<Hardware>.setup.md#<anchor>`
+   instead of duplicating CMake blocks.
 2. Pi alignment: `models.json` contains full `providers` object, `id` matches `--alias`, port
    matches `--port`, `contextWindow` matches per-slot `n_ctx_slot`, `maxTokens <= --n-predict`.
 3. Backend safety: zero leaked flags from another GPU architecture; loopback `--host 127.0.0.1`

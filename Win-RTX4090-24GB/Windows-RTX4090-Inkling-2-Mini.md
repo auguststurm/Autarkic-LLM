@@ -45,27 +45,7 @@ hf download AtomicChat/Inkling-2-Mini-Uncensored-GGUF \
 
 ## Build
 
-Clone [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) `master` into its own directory. Do not point this command at `llama-cpp-turboquant`.
-
-```bash
-cd ~/GitHub
-gh repo clone ggml-org/llama.cpp llama.cpp-inkling
-cd llama.cpp-inkling
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
-  -DGGML_CUDA=ON \
-  -DCMAKE_CUDA_ARCHITECTURES="89"
-cmake --build build --config Release -j"$(nproc)" --target llama-server
-```
-
-If this directory is already on an older tag:
-
-```bash
-cd ~/GitHub/llama.cpp-inkling
-git switch master
-git pull --ff-only
-```
-
-`"89"` is this GPU. `-DCMAKE_BUILD_TYPE=Release` is required because Unix Makefiles ignore `--config`. Do not pass `GGML_CUDA_FA_ALL_QUANTS`. This source's default FlashAttention quant list already includes `q8_0-q8_0`. `no kernel image` means the binary has no `sm_89` image. `unknown model architecture: 'inkling2_loop'` means the tree is too old.
+Follow [_Win-RTX4090.setup.md#upstream-master](_Win-RTX4090.setup.md#upstream-master) (`~/GitHub/llama.cpp-inkling`, Ada `sm_89`). Requires upstream `ggml-org/llama.cpp` `master` (do not point at `llama-cpp-turboquant`). `unknown model architecture: 'inkling2_loop'` means the checkout is too old.
 
 ## Server
 

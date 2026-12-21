@@ -112,22 +112,7 @@ hf download AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF \
 
 ## Build
 
-Reuse the shared upstream `sm_120` tree at `/data/AIML/llama.cpp-muse` on the secondary NVMe (serves both Muse Glimmer 1.5 and Qwen4-35B-A3B). Requires upstream `master` **`055a5ff`** (post-`b13522`) or newer for `#33995` (CUDA grouped-Q indexed FlashAttention for Qwen4 QSA), `#34462` (NextN MTP hidden state), and `#33695` (Qwen4 DFlash-2 support). See [local-setup.md](../local-setup.md#1-prerequisites) for system prerequisites.
-
-```bash
-cd /data/AIML
-# Clone once if /data/AIML/llama.cpp-muse does not exist:
-# gh repo clone ggml-org/llama.cpp llama.cpp-muse
-cd llama.cpp-muse
-git switch master
-git pull --ff-only
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
-  -DGGML_CUDA=ON \
-  -DCMAKE_CUDA_ARCHITECTURES="120"
-cmake --build build --config Release -j"$(nproc)" --target llama-server llama-bench
-```
-
-CMake rewrites `"120"` to `120a` and builds CUDA FlashAttention kernels for `f16`, `bf16`, `q8_0`, `q4_0`, and `f8_e4m3`. Verified on CUDA 13.5 (`nvcc` 13.5.79, GCC 15.2.0) and driver `595.112.07`.
+Follow [_Dual-RTX6000.setup.md#upstream-master](_Dual-RTX6000.setup.md#upstream-master) (reuses `/data/AIML/llama.cpp-muse`). Requires upstream `master` **`055a5ff`** (post-`b13522`) or newer for `#33995` (CUDA grouped-Q indexed FlashAttention for Qwen4 QSA), `#34462` (NextN MTP hidden state), and `#33695` (Qwen4 DFlash-2 support). Verified on CUDA 13.5 (`nvcc` 13.5.79, GCC 15.2.0) and driver `595.112.07`.
 
 ## Server
 

@@ -98,7 +98,7 @@ hf download AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF \
 
 ## Build
 
-Reuses the shared `sm_120a` binary at `/data/AIML/llama.cpp-muse/build/bin/llama-server` (upstream `master` **`055a5ff`**, post-`b13522` with `#33995`). Zero separate build needed when already built for the RTX PRO 6000; see [Dual-RTX6000-Qwen4-35B-A3B.md](../Dual-RTX6000-192GB/Dual-RTX6000-Qwen4-35B-A3B.md#build) for the exact CMake command and [local-setup.md](../local-setup.md#1-prerequisites) for prerequisites.
+Follow [_RTX-PRO-5000.setup.md#upstream-master](_RTX-PRO-5000.setup.md#upstream-master) (reuses `/data/AIML/llama.cpp-muse`, upstream `master` **`055a5ff`**, post-`b13522` with `#33995`). Zero separate build needed when already built for the RTX PRO 6000.
 
 ## Server
 

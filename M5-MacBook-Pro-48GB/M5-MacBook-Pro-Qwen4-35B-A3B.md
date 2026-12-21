@@ -9,8 +9,9 @@
 > **Locked to OpenAI Enterprise on a work laptop?** Pick the highest-tier **Thinking / reasoning** model in your Enterprise model picker (such as the top **GPT-5 / GPT-6 Thinking, Sol, or Astra** tier; avoid lightweight non-reasoning chat models). Paste the exact prompt below, which forces source verification and catches hallucinated flags or unsafe macOS tweaks.
 >
 > ```text
-> Fetch and follow these two files first (or read them from disk if inside a local clone):
+> Fetch and follow these three files first (or read them from disk if inside a local clone):
 > - https://raw.githubusercontent.com/auguststurm/Autarkic-LLM/main/.aug/AGENTS.md
+> - https://raw.githubusercontent.com/auguststurm/Autarkic-LLM/main/M5-MacBook-Pro-48GB/_M5-MacBook-Pro.setup.md
 > - https://raw.githubusercontent.com/auguststurm/Autarkic-LLM/main/M5-MacBook-Pro-48GB/M5-MacBook-Pro-Qwen4-35B-A3B.md
 >
 > Help me set up, test, and tune this untested M5 MacBook Pro 48 GB (Metal) guide for my
@@ -111,17 +112,7 @@ curl -L -C - -o mmproj-Qwen4-35B-A3B-BF16.gguf \
 
 ## Build
 
-Reuse `~/Documents/GitHub/llama.cpp-muse` if you already built it for Muse Glimmer 1.5. Requires upstream `ggml-org/llama.cpp` `master` **`055a5ff` or newer**.
-
-```bash
-mkdir -p ~/Documents/GitHub
-cd ~/Documents/GitHub
-git clone https://github.com/ggml-org/llama.cpp.git llama.cpp-muse
-cd llama.cpp-muse
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
-  -DGGML_METAL=ON
-cmake --build build --config Release -j"$(sysctl -n hw.ncpu)" --target llama-server llama-bench
-```
+Follow [_M5-MacBook-Pro.setup.md#upstream-master](_M5-MacBook-Pro.setup.md#upstream-master). Requires upstream `ggml-org/llama.cpp` `master` **`055a5ff` or newer** (reuse `~/Documents/GitHub/llama.cpp-muse` if already built).
 
 ## Server
 

@@ -37,11 +37,15 @@ to a section with `grep -n "^## C<n>" .aug/CONVENTIONS.md`.
 
 ## C2. Guide anatomy and single home
 
-- Target layout per hardware directory: one machine setup guide (prerequisites, exact hardware
-  specs, power/thermal limits, paths, and CMake build commands per engine) plus lean per-model
-  guides focused on getting, running, and tuning one model.
-- When a directory has no dedicated setup guide yet, keep the build section short and exact,
-  and link `local-setup.md` for prerequisites.
+- Mandatory layout per hardware directory: one pinned `_<Hardware>.setup.md` file at the top
+  (created from `.aug/templates/hardware-setup.template.md`: specs, OS/backend guardrails,
+  power/thermal limits, storage paths, and CMake build commands per engine) plus lean per-model
+  guides (created from `.aug/templates/model-guide.template.md`) focused on getting, running,
+  and tuning one model.
+- When adding a brand-new hardware directory, create `_<Hardware>.setup.md` from
+  `.aug/templates/hardware-setup.template.md` FIRST, then create the lean model guide linking
+  to `_<Hardware>.setup.md#<anchor>` (never repeat OS setup or CMake build blocks inside
+  model guides).
 - Canonical section order for a hardware model guide:
   1. Title (`# <Hardware> (<Memory>) - <Model>`) and Status callout (`✅ Tested` or `⚠️ Untested`)
   2. Hardware, GPU index, bus, power limit, port, alias, and idle check (for multi-GPU hosts)
@@ -49,22 +53,23 @@ to a section with `grep -n "^## C<n>" .aug/CONVENTIONS.md`.
      Thinking, Binary)
   4. What Changes / Delta (vs prior model generation or sibling card, when relevant)
   5. Measured on This Card (`✅ Tested` guides only: `llama-bench`, live single-stream, live
-     concurrent streams, functional verification summary)
+     concurrent streams, functional verification summary) or Memory Budget Math (`⚠️ Untested`)
   6. Weights (exact `hf download` commands, zero-account `curl -L -C -` fallback for ungated
      public repos, optional free HF account note if rate-limited, and primary vs. alt rationale)
-  7. Build (minimum required engine, branch, commit/build tag, and exact build command or link
-     to the directory's setup guide)
+  7. Build (minimum required engine, branch, commit/build tag, and a concise link to
+     `_<Hardware>.setup.md#<anchor>` rather than repeating CMake commands)
   8. Server (Primary copy-paste command, Parallel Stream Presets table, Alternative Weights,
      Flag Reference table)
   9. Confirm (expected startup lines, `nvidia-smi` / monitor check, `curl` smoke test)
   10. Pi `models.json` (complete file + optional `PI_CODING_AGENT_DIR` / `pi-subagents` snippet)
-  11. See Also and `**Last Updated:** YYYY-MM-DD (...)`
+  11. See Also (linking `_<Hardware>.setup.md`) and `**Last Updated:** YYYY-MM-DD (...)`
 - Prose style: follow `protocols/writing.md` (ASD-STE100 Simplified Technical English) across
   all hardware guides and shared docs.
 - For every `⚠️ Untested` guide, place a copy-paste **"Tune This Guide with Grok or Gemini"**
-  starter box right after the Status callout so readers on remote workstations can paste the
-  guide into Grok, Gemini, or a local `.aug/AGENTS.md` session and tune it safely to their
-  exact VRAM, host RAM, OS, and drive.
+  starter box right after the Status callout containing all three raw GitHub URLs
+  (`.aug/AGENTS.md`, `_<Hardware>.setup.md`, and the guide itself) so readers on remote
+  workstations can paste the guide into Grok, Gemini, or a local `.aug/AGENTS.md` session and
+  tune it safely to their exact VRAM, host RAM, OS, and drive.
 - Shared essays live in one home only (`local-setup.md` for prerequisites, GGUF naming, and
   catalog; `llama-cpp-turboquant.md` for fork internals and flag encyclopedia;
   `agentic-harnesses.md` for Pi/OpenClaw/Hermes rules; `glossary.md` for terms). Link them
@@ -135,12 +140,14 @@ to a section with `grep -n "^## C<n>" .aug/CONVENTIONS.md`.
   starting hypotheses: verify every filename, flag, and claim against upstream source and live
   hardware (`SOUL.md` First principles).
 - Common `llama.cpp` engine families in this repository:
-  1. Upstream `ggml-org/llama.cpp` (`master`): standard modern GGUFs, Flash Attention, DSpark,
-     DFlash-2, latest vision and video projectors.
-  2. `TheTom/llama-cpp-turboquant` (`feature/turboquant-kv-cache`): required when using
-     `turbo2`, `turbo3`, or `turbo4` KV cache quantization.
-  3. `PrismML-Eng/llama.cpp` (`prism` branch): required exclusively for Ternary Bonsai 2
+  1. Upstream `ggml-org/llama.cpp` (`master`, primary default): standard modern GGUFs, native
+     `q8_0` / `q8_0` KV with Flash Attention, DSpark, DFlash-2, latest vision and video
+     projectors. Do not drop KV below `q8_0` / `q8_0` on new guides.
+  2. `PrismML-Eng/llama.cpp` (`prism` branch): required exclusively for Ternary Bonsai 2
      (`PTQ1_0` / `PQ2_0`).
+  3. `TheTom/llama-cpp-turboquant` (`feature/turboquant-kv-cache`, legacy optional): only
+     required for existing legacy guides that still pass `--cache-type-v turbo2`, `turbo3`, or
+     `turbo4`. Do not default new guides to this fork.
 - Alternate runtimes (`TensorFold`, `vLLM`, `SGLang`, `muse-inference`, `ExLlamaV3`, `MLX`,
   `ik_llama.cpp`, or custom forks): record exact repo URL, version or commit, install or build
   steps, and serve an OpenAI-compatible endpoint so the same benchmark and Pi quality gates
@@ -177,7 +184,11 @@ to a section with `grep -n "^## C<n>" .aug/CONVENTIONS.md`.
 
 ## C7. File naming and index sync
 
-- Place hardware guides inside their matching machine directory (`<Machine-Dir>/<Machine>-<Model>.md`).
+- Place hardware guides inside their matching machine directory (`<Machine-Dir>/<Machine>-<Model>.md`)
+  alongside one pinned setup file (`<Machine-Dir>/_<Machine>.setup.md`).
+- When creating a new hardware directory, create `_<Machine>.setup.md` from
+  `.aug/templates/hardware-setup.template.md` first, then create `<Machine>-<Model>.md` from
+  `.aug/templates/model-guide.template.md`.
 - Create sibling files for new model versions (for example `Dual-RTX6000-Muse-Glimmer-1.5.md`
   alongside `Dual-RTX6000-Muse-Glimmer.md`) rather than overwriting a working prior-generation
   guide.

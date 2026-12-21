@@ -28,19 +28,7 @@ hf download unsloth/Qwen3.6-27B-GGUF \
 
 ## Build
 
-```bash
-cd ~/Documents/GitHub/llama-cpp-turboquant
-git checkout feature/turboquant-kv-cache
-git pull
-rm -rf build && mkdir build && cd build
-cmake .. -DCMAKE_BUILD_TYPE=Release \
-  -DGGML_METAL=ON \
-  -DGGML_METAL_EMBED_LIBRARY=ON
-cmake --build . --config Release -j$(sysctl -n hw.logicalcpu)
-cd bin && mkdir -p ./kv-cache
-```
-
-Fork: [TheTom/llama-cpp-turboquant](https://github.com/TheTom/llama-cpp-turboquant). Metal turbo4 `rnorm` fix: tip `b01afefed` / [PR #200](https://github.com/TheTom/llama-cpp-turboquant/pull/200)+. Optional turbo: `./llama-server --help | grep -A2 cache-type-v`.
+Follow [_M5-MacBook-Pro.setup.md#upstream-master](_M5-MacBook-Pro.setup.md#upstream-master) (`q8_0` / `q8_0` KV works natively on upstream `master`), or [_M5-MacBook-Pro.setup.md#legacy-turboquant-fork](_M5-MacBook-Pro.setup.md#legacy-turboquant-fork) if using `~/Documents/GitHub/llama-cpp-turboquant` or testing optional `turbo*` V.
 
 ## PRIMARY command
 

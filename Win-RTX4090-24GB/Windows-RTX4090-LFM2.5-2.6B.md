@@ -32,22 +32,7 @@ hf download LiquidAI/LFM2.5-2.6B-GGUF \
 
 ## Build (Ada / sm_89)
 
-Same cmake as [Qwen3.6 on this box](Windows-RTX4090-Qwen3.6.md). Skip this section when that binary already exists.
-
-```bash
-cd ~/GitHub/llama-cpp-turboquant
-git checkout feature/turboquant-kv-cache && git pull
-rm -rf build && mkdir build && cd build
-cmake .. -DCMAKE_BUILD_TYPE=Release \
-  -DGGML_CUDA=ON \
-  -DCMAKE_CUDA_ARCHITECTURES="89" \
-  -DGGML_CUDA_F16=ON \
-  -DGGML_CUDA_FA_ALL_QUANTS=ON
-cmake --build . --config Release -j$(nproc)
-cd bin && mkdir -p ./kv-cache
-```
-
-Fork: [TheTom/llama-cpp-turboquant](https://github.com/TheTom/llama-cpp-turboquant). `"89"` is Ada. `FA_ALL_QUANTS` is this box’s Qwen pin (the 3090 `ptxas` failure does not apply here).
+Follow [_Win-RTX4090.setup.md#upstream-master](_Win-RTX4090.setup.md#upstream-master) (`q8_0` / `q8_0` KV works natively on upstream `master`), or [_Win-RTX4090.setup.md#legacy-turboquant-fork](_Win-RTX4090.setup.md#legacy-turboquant-fork) if reusing `~/GitHub/llama-cpp-turboquant`.
 
 ## PRIMARY command
 

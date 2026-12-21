@@ -14,7 +14,7 @@ Blackwell **sm_120** · llama-cpp-turboquant · Ubuntu. Paths: model `/data/AIML
 | **Isolation** | `CUDA_VISIBLE_DEVICES` · `--main-gpu 0` inside each process · `--host 127.0.0.1` |
 | **CPU** | `--threads 12` (two processes) |
 
-Build: [Q8 primary](Dual-RTX6000-Qwen3.8.md#build). Pi: `contextWindow` = that process’s `--ctx-size`; `maxTokens` = 16384.
+Build: [_Dual-RTX6000.setup.md#upstream-master](_Dual-RTX6000.setup.md#upstream-master) (or [_Dual-RTX6000.setup.md#legacy-turboquant-fork](_Dual-RTX6000.setup.md#legacy-turboquant-fork)). Pi: `contextWindow` = that process’s `--ctx-size`; `maxTokens` = 16384.
 
 Two isolated `llama-server` processes (one GGUF per card). Pi can `/model` hop across `baseUrl`s. Package install, Tavily, and skills: [Pi graphs](../_Pi-Coding-Agent-Graphs/pi-coding-agent-graphs.md).
 
@@ -112,7 +112,7 @@ Confirm filenames on Hugging Face before download. Catalog: [local-setup](../loc
 
 ## 2. Build
 
-Same cmake as the [Q8 primary](Dual-RTX6000-Qwen3.8.md#build). From `build/bin`:
+Follow [_Dual-RTX6000.setup.md#upstream-master](_Dual-RTX6000.setup.md#upstream-master) (or [_Dual-RTX6000.setup.md#legacy-turboquant-fork](_Dual-RTX6000.setup.md#legacy-turboquant-fork)). From `build/bin`:
 
 ```bash
 ./llama-server --list-devices

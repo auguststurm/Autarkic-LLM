@@ -1,8 +1,13 @@
 # local-setup.md
 
-Common setup steps for all platforms in **Autarkic-LLM**. Hardware guides are the **daily recipe** (this box’s cmake, `hf download`, `llama-server`, Pi JSON). This file is prerequisites, clone/build by backend, the model catalog, and the **GGUF naming decoder** — guides link here instead of repeating it.
+Common setup steps for all platforms in **Autarkic-LLM**. Each hardware directory starts with a
+pinned **`_<Hardware>.setup.md`** file (machine specs, safety guardrails, and exact upstream
+`ggml-org/llama.cpp` `master` build commands), followed by lean per-model guides (`hf download`,
+`llama-server`, Confirm, Pi JSON). This file holds shared OS prerequisites, legacy fork notes,
+the model catalog, and the **GGUF naming decoder** — setup and model guides link here instead
+of repeating it.
 
-**Paths:** Linux/macOS/Jetson `~/Documents/AIML/models` + `~/Documents/GitHub/llama-cpp-turboquant`. **Dual RTX 6000** and **Forge Trinity** weights: `/data/AIML/models`. Windows **WSL2**: `~/AIML` + `~/GitHub`. Any path works if `--model` matches.
+**Paths:** Linux/macOS/Jetson `~/Documents/AIML/models` + `~/Documents/GitHub/`. **Dual RTX 6000**, **RTX PRO 5000**, and **Forge Trinity**: `/data/AIML/models` + `/data/AIML/` (legacy checkouts in `~/Documents/GitHub/`). Windows **WSL2**: `~/AIML` + `~/GitHub`. Any path works if `--model` and `--local-dir` match.
 
 ## 1. Prerequisites
 

@@ -34,21 +34,7 @@ On this 192 GB box: **Q8** is the tested primary. Q6 (~25.9 GB) / Q5 (~20.2 GB) 
 
 ## Build
 
-```bash
-cd ~/Documents/GitHub/llama-cpp-turboquant
-git checkout feature/turboquant-kv-cache
-git pull
-rm -rf build && mkdir build && cd build
-cmake .. -DCMAKE_BUILD_TYPE=Release \
-  -DGGML_CUDA=ON \
-  -DCMAKE_CUDA_ARCHITECTURES="120"
-cmake --build . --config Release -j$(nproc)
-cd bin && mkdir -p ./kv-cache
-```
-
-Fork: [TheTom/llama-cpp-turboquant](https://github.com/TheTom/llama-cpp-turboquant) (not `ggml-org/llama.cpp`). `"120"` is the GPU compute capability (`sm_120`), not the CUDA toolkit version. Omit `-DCMAKE_CUDA_ARCHITECTURES="120"` to autodetect; set it when cross-compiling. Prereqs and other backends: [local-setup](../local-setup.md).
-
-Optional (only if you try turbo V): `./llama-server --help | grep -A2 cache-type-v` must list `turbo2`, `turbo3`, `turbo4`.
+Follow [_Dual-RTX6000.setup.md#upstream-master](_Dual-RTX6000.setup.md#upstream-master) (`q8_0` / `q8_0` KV works natively on upstream `master`), or [_Dual-RTX6000.setup.md#legacy-turboquant-fork](_Dual-RTX6000.setup.md#legacy-turboquant-fork) if using `~/Documents/GitHub/llama-cpp-turboquant` or testing optional `turbo*` V. Requires `qwen35` architecture support.
 
 ## PRIMARY command
 

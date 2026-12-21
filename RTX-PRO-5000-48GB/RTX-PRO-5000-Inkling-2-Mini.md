@@ -97,51 +97,18 @@ hf download unsloth/Inkling-2-Mini-GGUF \
 
 ## Build
 
-Requires `ggml-org/llama.cpp` `master` at **build 12843 (`918fe468d`) or newer** for:
+Follow [_RTX-PRO-5000.setup.md#upstream-master](_RTX-PRO-5000.setup.md#upstream-master) (`~/Documents/GitHub/llama.cpp-inkling`, shared `sm_120` binary). Requires `ggml-org/llama.cpp` `master` at **build 12843 (`918fe468d`) or newer** for:
 - **CUDA fused Inkling 2 ops** ([#33060](https://github.com/ggml-org/llama.cpp/pull/33060) + [#33186](https://github.com/ggml-org/llama.cpp/pull/33186)): cuts CUDA kernel launches per decode token from 5,745 → 2,584 on Blackwell (`sm_120`).
 - **CUDA Flash Attention indexed bias** ([#33053](https://github.com/ggml-org/llama.cpp/pull/33053) + [#33063](https://github.com/ggml-org/llama.cpp/pull/33063)): removes the old 25,532 MiB (24.9 GiB) dense attention-bias compute buffer that previously forced `--ubatch-size 256` and `262144` max context.
 - **Mainline Inkling 2 DSpark support** ([#32218](https://github.com/ggml-org/llama.cpp/pull/32218)).
 
-Skip the build when `~/Documents/GitHub/llama.cpp-inkling/build/bin/llama-server --version` already prints build **12843** (`918fe468d`) or newer.
-
-```bash
-cd ~/Documents/GitHub
-gh repo clone ggml-org/llama.cpp llama.cpp-inkling
-cd llama.cpp-inkling
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
-  -DGGML_CUDA=ON \
-  -DCMAKE_CUDA_ARCHITECTURES="120"
-cmake --build build --config Release -j"$(nproc)" --target llama-server llama-bench
-```
-
-To update an existing checkout:
-
-```bash
-cd ~/Documents/GitHub/llama.cpp-inkling
-git switch master
-git pull --ff-only
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
-  -DGGML_CUDA=ON \
-  -DCMAKE_CUDA_ARCHITECTURES="120"
-cmake --build build --config Release -j"$(nproc)" --target llama-server llama-bench
-```
-
-`"120"` targets Blackwell; CMake rewrites it to `120a` (`Replacing 120 in CMAKE_CUDA_ARCHITECTURES with 120a`). `-DCMAKE_BUILD_TYPE=Release` is required because Unix Makefiles ignore `--config`. This workstation builds with CUDA 13.5 (`nvcc` 13.5.37) on driver `595.99.02`. `no kernel image` means the arch rewrite did not happen; `unknown model architecture: 'inkling2_loop'` means the tree is too old.
+`unknown model architecture: 'inkling2_loop'` means the checkout is too old.
 
 ## Power Limit (Already Applied on This Box)
 
-GPU **1** (`00000000:21:00.0`, VBIOS `98.02.92.00.05`, legal range **250–300 W**) is already capped at **270 W** with persistence mode enabled via `/etc/systemd/system/nvidia-rtx-pro-5000-power.service`. Full systemd setup instructions live in [RTX-PRO-5000-Qwen3.8.md](RTX-PRO-5000-Qwen3.8.md#power-limit).
+Full 270 W blower cap and systemd setup live in [_RTX-PRO-5000.setup.md#power-limit](_RTX-PRO-5000.setup.md#power-limit).
 
-Quick check before or during a run (always pass `-i 00000000:21:00.0` so you only query/touch GPU 1):
-
-```bash
-nvidia-smi -i 00000000:21:00.0 --query-gpu=index,name,persistence_mode,temperature.gpu,power.draw,power.limit,clocks_event_reasons.active --format=csv
-```
-
-Expected idle output: `1, NVIDIA RTX PRO 5000 Blackwell, Enabled, ~40, ~16 W, 270.00 W, 0x0000000000000001`.
-Measured under DSpark decode on this card: **260–270.6 W**, **67–71 °C**, `clocks_event_reasons.active` = `0x0000000000000004` (gentle SW Power Cap only — zero thermal throttling). Without DSpark, decode sits around **200–217 W / 54–62 °C**.
-
-> If `nvidia-smi` ever prints `Unable to determine the device handle for GPU1: 0000:21:00.0`, the card dropped off PCIe (`Xid 79`). Check `journalctl -k -b | grep -E 'NVRM: Xid|fallen off the bus'`. A full power cycle clears it; the watt cap does not.
+Measured under Inkling 2 Mini DSpark decode on this card (GPU **1**, `00000000:21:00.0`, 270 W cap): **260–270.6 W**, **67–71 °C**, `clocks_event_reasons.active` = `0x0000000000000004` (gentle SW Power Cap only — zero thermal throttling). Without DSpark, decode sits around **200–217 W / 54–62 °C**.
 
 ## Server
 

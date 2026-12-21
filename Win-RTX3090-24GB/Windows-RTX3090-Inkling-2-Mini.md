@@ -75,31 +75,7 @@ Always use the **504 MB mainline-format DSpark drafter** (older 402 MB drafters 
 
 ## Build
 
-Clone [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) `master` (**build 12843 / `918fe468d` or newer**) into its own directory. Do not point this command at `llama-cpp-turboquant` or `llama.cpp-prism`.
-
-```bash
-cd ~/GitHub
-gh repo clone ggml-org/llama.cpp llama.cpp-inkling
-cd llama.cpp-inkling
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
-  -DGGML_CUDA=ON \
-  -DCMAKE_CUDA_ARCHITECTURES="86"
-cmake --build build --config Release -j"$(nproc)" --target llama-server llama-bench
-```
-
-To update an existing checkout:
-
-```bash
-cd ~/GitHub/llama.cpp-inkling
-git switch master
-git pull --ff-only
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
-  -DGGML_CUDA=ON \
-  -DCMAKE_CUDA_ARCHITECTURES="86"
-cmake --build build --config Release -j"$(nproc)" --target llama-server llama-bench
-```
-
-`"86"` is Ampere GA102 (RTX 3090). `-DCMAKE_BUILD_TYPE=Release` is required because Unix Makefiles ignore `--config`. `no kernel image` means the binary lacks `sm_86`; `unknown model architecture: 'inkling2_loop'` means the checkout is too old.
+Follow [_Win-RTX3090.setup.md#upstream-master](_Win-RTX3090.setup.md#upstream-master) (`~/GitHub/llama.cpp-inkling`, Ampere `sm_86`). Requires `ggml-org/llama.cpp` `master` **build 12843 (`918fe468d`) or newer** (do not point at `llama-cpp-turboquant` or `llama.cpp-prism`). `unknown model architecture: 'inkling2_loop'` means the checkout is too old.
 
 ## Server
 

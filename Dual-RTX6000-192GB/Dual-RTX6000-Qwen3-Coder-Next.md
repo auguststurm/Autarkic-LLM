@@ -47,31 +47,13 @@ Need a **fresh** turboquant (arch `qwen3next`). Unsloth re-uploaded these GGUFs 
 
 ## Build
 
-Same cmake as the [Qwen3.8 primary](Dual-RTX6000-Qwen3.8.md#build):
+Follow [_Dual-RTX6000.setup.md#upstream-master](_Dual-RTX6000.setup.md#upstream-master) (`q8_0` / `q8_0` KV works natively on upstream `master`) or [_Dual-RTX6000.setup.md#legacy-turboquant-fork](_Dual-RTX6000.setup.md#legacy-turboquant-fork) if using `~/Documents/GitHub/llama-cpp-turboquant`.
+
+Confirm `qwen3next` support before launching (if load fails with `unknown model architecture: 'qwen3next'`, pull and rebuild; do not add YaRN `--rope-scaling yarn` at 262k):
 
 ```bash
-cd ~/Documents/GitHub/llama-cpp-turboquant
-git checkout feature/turboquant-kv-cache
-git pull
-rm -rf build && mkdir build && cd build
-cmake .. -DCMAKE_BUILD_TYPE=Release \
-  -DGGML_CUDA=ON \
-  -DCMAKE_CUDA_ARCHITECTURES="120"
-cmake --build . --config Release -j$(nproc)
-cd bin && mkdir -p ./kv-cache
-```
-
-Fork: [TheTom/llama-cpp-turboquant](https://github.com/TheTom/llama-cpp-turboquant). `"120"` is GPU compute capability (`sm_120`), not the CUDA toolkit version.
-
-```bash
-./llama-server --version
-./llama-server --list-devices
-# CUDA0 / CUDA1 should each show ~96 GB. PRIMARY hides CUDA1 at runtime.
 grep -R LLM_ARCH_QWEN3NEXT ../../src ../../include 2>/dev/null | head
-# expect at least one hit (file layout moved in some llama.cpp revs)
 ```
-
-If load fails with `unknown model architecture: 'qwen3next'`, you launched an old binary — pull, rebuild, check `pwd` is `llama-cpp-turboquant/build/bin`. Do not add YaRN (`--rope-scaling yarn`) at 262k — that is Qwen’s **>262k** recipe.
 
 ## PRIMARY command
 

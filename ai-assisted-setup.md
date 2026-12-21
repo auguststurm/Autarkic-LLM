@@ -53,7 +53,7 @@ https://github.com/auguststurm/Autarkic-LLM
 
 1. Fetch and follow .aug/AGENTS.md first. Load only the .aug/ files and repo guides required
    for my request (CONVENTIONS.md, SOUL.md, protocols/design.md, protocols/implementation.md,
-   and the closest hardware guide).
+   and the matching <Hardware-Dir>/_<Hardware>.setup.md plus closest model guide).
 2. If you cannot fetch the repo files, say so plainly — do NOT invent filenames or flags.
 3. Confirm every Hugging Face GGUF filename exists verbatim before giving an `hf download`
    command, respect my preferred model and engine directories (`--local-dir`), show the full

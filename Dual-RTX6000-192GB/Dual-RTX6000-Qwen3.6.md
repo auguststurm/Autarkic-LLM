@@ -28,19 +28,7 @@ hf download unsloth/Qwen3.6-27B-GGUF \
 
 ## Build
 
-```bash
-cd ~/Documents/GitHub/llama-cpp-turboquant
-git checkout feature/turboquant-kv-cache
-git pull
-rm -rf build && mkdir build && cd build
-cmake .. -DCMAKE_BUILD_TYPE=Release \
-  -DGGML_CUDA=ON \
-  -DCMAKE_CUDA_ARCHITECTURES="120"
-cmake --build . --config Release -j$(nproc)
-cd bin && mkdir -p ./kv-cache
-```
-
-Fork: [TheTom/llama-cpp-turboquant](https://github.com/TheTom/llama-cpp-turboquant). `"120"` is GPU compute capability (`sm_120`), not the CUDA toolkit version. Optional turbo: `./llama-server --help | grep -A2 cache-type-v`.
+Follow [_Dual-RTX6000.setup.md#upstream-master](_Dual-RTX6000.setup.md#upstream-master) (`q8_0` / `q8_0` KV works natively on upstream `master`), or [_Dual-RTX6000.setup.md#legacy-turboquant-fork](_Dual-RTX6000.setup.md#legacy-turboquant-fork) if using `~/Documents/GitHub/llama-cpp-turboquant` or testing optional `turbo*` V.
 
 ## PRIMARY command
 

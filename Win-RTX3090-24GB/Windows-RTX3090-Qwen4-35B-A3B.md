@@ -7,8 +7,9 @@
 > Built to help you run capable AI privately offline for real daily work — coding, research, writing, and problem-solving with zero cloud fees or accounts. Paste this prompt into **Grok** or **Gemini** web chat (do **not** use Anthropic/Claude; see [README](../README.md)) or inside a local clone of this repo:
 >
 > ```text
-> Fetch and follow these two files first (or read them from disk if inside a local clone):
+> Fetch and follow these three files first (or read them from disk if inside a local clone):
 > - https://raw.githubusercontent.com/auguststurm/Autarkic-LLM/main/.aug/AGENTS.md
+> - https://raw.githubusercontent.com/auguststurm/Autarkic-LLM/main/Win-RTX3090-24GB/_Win-RTX3090.setup.md
 > - https://raw.githubusercontent.com/auguststurm/Autarkic-LLM/main/Win-RTX3090-24GB/Windows-RTX3090-Qwen4-35B-A3B.md
 >
 > Help me set up, test, and tune this untested RTX 3090 WSL2 guide for my exact Windows
@@ -105,19 +106,7 @@ curl -L -C - -o mmproj-Qwen4-35B-A3B-BF16.gguf "$BASE/mmproj-Qwen4-35B-A3B-BF16.
 
 ## Build
 
-Requires upstream [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) **`master` `055a5ff`** (post-`b13522` with `#33995` CUDA QSA FlashAttention grouping and `#34462` NextN MTP) or newer. Do **not** pass `-DGGML_CUDA_FA_ALL_QUANTS=ON` on `sm_86`. If you already have an upstream `llama.cpp` checkout in `~/GitHub/`, reuse it and `git pull --ff-only` instead of cloning a duplicate.
-
-```bash
-mkdir -p ~/GitHub && cd ~/GitHub
-git clone https://github.com/ggml-org/llama.cpp.git llama.cpp-qwen4
-cd llama.cpp-qwen4
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
-  -DGGML_CUDA=ON \
-  -DCMAKE_CUDA_ARCHITECTURES="86"
-cmake --build build --config Release -j"$(nproc)" --target llama-server llama-bench
-```
-
-`"86"` targets Ampere GA102 (RTX 3090). `-DCMAKE_BUILD_TYPE=Release` is required because Unix Makefiles ignore `--config`. Prerequisites: [local-setup.md](../local-setup.md#1-prerequisites).
+Follow [_Win-RTX3090.setup.md#upstream-master](_Win-RTX3090.setup.md#upstream-master) (Ampere `sm_86`, omit `GGML_CUDA_FA_ALL_QUANTS`). Requires upstream `master` **`055a5ff`** (post-`b13522` with `#33995` CUDA QSA FlashAttention grouping and `#34462` NextN MTP) or newer.
 
 ## Server
 

@@ -25,26 +25,7 @@ hf download unsloth/gemma-4-E2B-it-GGUF \
 
 ## Build
 
-```bash
-cd ~/Documents/GitHub/llama-cpp-turboquant
-git checkout feature/turboquant-kv-cache
-git pull
-rm -rf build && mkdir build && cd build
-cmake .. -DCMAKE_BUILD_TYPE=Release \
-  -DGGML_METAL=ON \
-  -DGGML_METAL_EMBED_LIBRARY=ON
-cmake --build . --config Release -j$(sysctl -n hw.logicalcpu)
-cd bin && mkdir -p ./kv-cache
-```
-
-Confirm the binary accepts turbo types (optional path):
-
-```bash
-./llama-server --help | grep -A2 cache-type-v
-# must list turbo2, turbo3, turbo4
-```
-
-> **Fork version:** tip that includes Metal turbo4 `rnorm` fix (**`b01afefed` / PR #200 content or later**). No manual Metal shader edit on current TheTom tip. Rebuild after `git pull`.
+Follow [_M4-Mac-Mini.setup.md#upstream-master](_M4-Mac-Mini.setup.md#upstream-master) (`q8_0` / `q8_0` KV works natively on upstream `master`), or [_M4-Mac-Mini.setup.md#legacy-turboquant-fork](_M4-Mac-Mini.setup.md#legacy-turboquant-fork) if reusing `~/Documents/GitHub/llama-cpp-turboquant`.
 
 ## PRIMARY command
 

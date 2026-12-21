@@ -46,33 +46,7 @@ hf download AtomicChat/Inkling-2-Mini-Uncensored-GGUF \
 
 ## Build
 
-`glslc` must be on `PATH`. CMake stops in `find_package(Vulkan)` without it. Clone [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) `master` into its own directory. Do not point this command at `llama-cpp-turboquant` or `llama.cpp-prism`.
-
-```bash
-cd ~/Documents/GitHub
-gh repo clone ggml-org/llama.cpp llama.cpp-inkling
-cd llama.cpp-inkling
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
-  -DGGML_VULKAN=ON
-cmake --build build --config Release -j"$(nproc)" --target llama-server
-```
-
-Do not pass `-DGGML_CUDA=ON`, `-DGGML_HIP=ON`, or `-DAMDGPU_TARGETS`. If this directory is already on an older tag:
-
-```bash
-cd ~/Documents/GitHub/llama.cpp-inkling
-git switch master
-git pull --ff-only
-```
-
-`-DCMAKE_BUILD_TYPE=Release` is required because Unix Makefiles ignore `--config`. `unknown model architecture: 'inkling2_loop'` means the tree is too old.
-
-```bash
-cd ~/Documents/GitHub/llama.cpp-inkling/build/bin
-./llama-server --list-devices
-```
-
-The 7900 XTX line is the device to use. If it is not the first device, pass `--device` with that name on the server command.
+Follow [_AMD-7900-XTX.setup.md#upstream-master](_AMD-7900-XTX.setup.md#upstream-master) (`~/Documents/GitHub/llama.cpp-inkling`, Vulkan `-DGGML_VULKAN=ON`, `glslc` on `PATH`; do not point at `llama-cpp-turboquant` or `llama.cpp-prism`). `unknown model architecture: 'inkling2_loop'` means the checkout is too old. Pass `--device` if the 7900 XTX is not the first device in `--list-devices`.
 
 ## Server
 

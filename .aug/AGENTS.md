@@ -8,7 +8,7 @@ what that mode needs.
 
 <!-- project -->
 
-- Harness: v2.13, 2026-12-20.
+- Harness: v2.14, 2026-12-20.
 - Repository: `Autarkic-LLM`, offline local LLM hardware guides, live benchmarks, runtime
   build recipes, Pi Coding Agent configs, and future local-AI tracks (fine-tuning, LoRAs,
   quantization, kernels).
@@ -76,9 +76,9 @@ runs this harness on their own machine, that user acts as the approver for their
 4. Unclear request: ask before starting, never presume. Ask only what files, upstream sources,
    and this harness cannot answer (target hardware, storage paths for models and engines,
    existing local checkouts, Tested vs Untested, occupied GPU, settled decision). Follow
-   `protocols/writing.md` Asking Clear Questions (numbered questions `1.`, `2.` with lettered
-   options `a)`, `b)` in plain English and a clear reason for any recommendation), then wait.
-   Clear request: no questions.
+   `protocols/writing.md` Asking Clear Questions (Solution-Provider First: propose one clear
+   plan first; when input is needed, use bold `Question 1:`, `Question 2:` headers with simple
+   `a)`, `b)` options in plain English), then wait. Clear request: no questions.
 5. Follow the loaded protocol.
 6. Mode shifts (explore, question, verify, plan, implement, pause): reload that mode's files.
 
@@ -99,7 +99,10 @@ specific guide file, bridge the gap automatically before asking them to hunt thr
    - Model exists only for other hardware, or is brand-new to this repository: verify the model
      and required runtime from Hugging Face or upstream source, then ask whether they want to
      (a) set up and run it locally, (b) benchmark and author a new `✅ Tested` guide, or
-     (c) draft an `⚠️ Untested` starting guide only.
+     (c) draft an `⚠️ Untested` starting guide only. If the user's hardware has no directory
+     yet, create `<New-Hardware-Dir>/_<Hardware>.setup.md` from
+     `templates/hardware-setup.template.md` first, then create the lean model guide from
+     `templates/model-guide.template.md`.
    - No model chosen yet: recommend the top two or three models that fit their memory and main
      use case (coding agent, vision, long context, fast chat) and ask which to pursue.
 
@@ -246,6 +249,8 @@ and public guides. Single home for all writing rules: `protocols/writing.md`.
   `local-machine.template.md`) plus optional private `local-machine.local.md` (gitignored).
 - `plans/`: local gitignored multi-phase plans tracking their own progress. Only
   `000-template.plan.md` is tracked in Git.
+- `templates/`: reusable blueprints for new hardware directories
+  (`hardware-setup.template.md`) and lean per-model guides (`model-guide.template.md`).
 - `protocols/design.md`: truth source precedence, the Guide Design check, verification.
 - `protocols/implementation.md`: execution loop, obstacles and drift, direct changes,
   graduating Untested guides, Hardware Gate, Remote-Hardware Safety Gate, Docs Gate.

@@ -45,32 +45,7 @@ Confirm both files exist under `~/Documents/AIML/models` before building.
 
 ## Build
 
-Separate clone so a turboquant tree stays untouched. `prism-b10658` or newer. Spark is **GB10 + Grace (ARM)**. PrismML’s CUDA release tarballs are **x86_64** — **build from source** on this box. Pin `"121"`; a 12.8 x64 fat binary would miss `sm_121` even if the ISA matched.
-
-```bash
-cd ~/Documents/GitHub
-git clone -b prism https://github.com/PrismML-Eng/llama.cpp.git llama.cpp-prism
-cd llama.cpp-prism
-git pull
-rm -rf build && mkdir build && cd build
-cmake .. -DCMAKE_BUILD_TYPE=Release \
-  -DGGML_CUDA=ON \
-  -DCMAKE_CUDA_ARCHITECTURES="121"
-cmake --build . --config Release -j$(nproc)
-cd bin
-```
-
-Fork: [PrismML-Eng/llama.cpp](https://github.com/PrismML-Eng/llama.cpp) branch **`prism`**. `"121"` is GPU compute capability (`sm_121` / CC 12.1), not the CUDA toolkit version. Omit `-DCMAKE_CUDA_ARCHITECTURES="121"` to autodetect.
-
-Confirm before debugging flags:
-
-```bash
-uname -m                  # aarch64 on Spark
-./llama-server --version  # prism-b10658 or higher
-./llama-server --help | grep -E 'PTQ1|PQ2' || true
-```
-
-If load later fails with unknown type `PTQ1_0` / `PQ2_0`, you launched **turboquant** or stock llama.cpp. Check `pwd` is `~/Documents/GitHub/llama.cpp-prism/build/bin`.
+Follow [_DGX-Spark.setup.md#prism-fork](_DGX-Spark.setup.md#prism-fork) (`PrismML-Eng/llama.cpp` branch `prism`, `prism-b10658` or newer, built from source on ARM64 `sm_121` in `~/Documents/GitHub/llama.cpp-prism`). If load fails with unknown type `PTQ1_0` / `PQ2_0`, confirm `pwd` is `~/Documents/GitHub/llama.cpp-prism/build/bin`.
 
 ## PRIMARY command
 

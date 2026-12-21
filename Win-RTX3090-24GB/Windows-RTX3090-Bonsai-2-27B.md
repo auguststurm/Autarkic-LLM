@@ -45,33 +45,7 @@ Confirm both files exist under `~/AIML/models` before building.
 
 ## Build (Ampere / sm_86)
 
-Separate clone so a turboquant tree under `~/GitHub/llama-cpp-turboquant` stays untouched. `prism-b10658` or newer.
-
-```bash
-cd ~/GitHub
-git clone -b prism https://github.com/PrismML-Eng/llama.cpp.git llama.cpp-prism
-cd llama.cpp-prism
-git pull
-rm -rf build && mkdir build && cd build
-cmake .. -DCMAKE_BUILD_TYPE=Release \
-  -DGGML_CUDA=ON \
-  -DCMAKE_CUDA_ARCHITECTURES="86"
-cmake --build . --config Release -j$(nproc)
-cd bin
-```
-
-Fork: [PrismML-Eng/llama.cpp](https://github.com/PrismML-Eng/llama.cpp) branch **`prism`**. `"86"` is GPU compute capability (`sm_86`), not the CUDA toolkit version. Omit `-DCMAKE_CUDA_ARCHITECTURES="86"` to autodetect.
-
-Confirm before debugging flags:
-
-```bash
-./llama-server --version          # prism-b10658 or higher (releases have been prism-b10687+)
-./llama-server --help | grep -E 'PTQ1|PQ2' || true
-```
-
-If load later fails with unknown type `PTQ1_0` / `PQ2_0`, you launched **turboquant** or stock llama.cpp. Check `pwd` is `~/GitHub/llama.cpp-prism/build/bin`.
-
-**Optional shortcut (prebuilt):** [PrismML CUDA 12.8 Linux x64](https://github.com/PrismML-Eng/llama.cpp/releases/latest) (`llama-prism-*-bin-linux-cuda-12.8-x64.tar.gz`). Native `sm_86` is more reliable from the source build above.
+Follow [_Win-RTX3090.setup.md#prism-fork](_Win-RTX3090.setup.md#prism-fork) (`PrismML-Eng/llama.cpp` branch `prism`, `prism-b10658` or newer, separate `~/GitHub/llama.cpp-prism` directory). If load fails with unknown type `PTQ1_0` / `PQ2_0`, confirm `pwd` is `~/GitHub/llama.cpp-prism/build/bin`.
 
 ## PRIMARY command
 

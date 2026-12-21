@@ -103,33 +103,7 @@ hf download unsloth/Inkling-2-Mini-GGUF \
 
 ## Build
 
-Shared `sm_120` tree with the RTX PRO 5000 (`~/Documents/GitHub/llama.cpp-inkling`). Requires **build 12843 (`918fe468d`) or newer** for CUDA Inkling 2 op fusions ([#33060](https://github.com/ggml-org/llama.cpp/pull/33060), [#33186](https://github.com/ggml-org/llama.cpp/pull/33186)), CUDA indexed-bias Flash Attention ([#33053](https://github.com/ggml-org/llama.cpp/pull/33053), [#33063](https://github.com/ggml-org/llama.cpp/pull/33063)), and mainline DSpark ([#32218](https://github.com/ggml-org/llama.cpp/pull/32218)).
-
-Skip when `~/Documents/GitHub/llama.cpp-inkling/build/bin/llama-server --version` already prints build **12843** (`918fe468d`) or newer:
-
-```bash
-cd ~/Documents/GitHub
-gh repo clone ggml-org/llama.cpp llama.cpp-inkling
-cd llama.cpp-inkling
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
-  -DGGML_CUDA=ON \
-  -DCMAKE_CUDA_ARCHITECTURES="120"
-cmake --build build --config Release -j"$(nproc)" --target llama-server llama-bench
-```
-
-To update an existing checkout:
-
-```bash
-cd ~/Documents/GitHub/llama.cpp-inkling
-git switch master
-git pull --ff-only
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
-  -DGGML_CUDA=ON \
-  -DCMAKE_CUDA_ARCHITECTURES="120"
-cmake --build build --config Release -j"$(nproc)" --target llama-server llama-bench
-```
-
-`"120"` is rewritten by CMake to `120a` (`Replacing 120 in CMAKE_CUDA_ARCHITECTURES with 120a`). `-DCMAKE_BUILD_TYPE=Release` is required because Unix Makefiles ignore `--config`. Built on this workstation with CUDA 13.5 (`nvcc` 13.5.37) and driver `595.99.02`. `no kernel image` means the arch rewrite did not happen; `unknown model architecture: 'inkling2_loop'` means the tree is too old.
+Follow [_Dual-RTX6000.setup.md#upstream-master](_Dual-RTX6000.setup.md#upstream-master) (shared `sm_120` tree `~/Documents/GitHub/llama.cpp-inkling`). Requires **build 12843 (`918fe468d`) or newer** for CUDA Inkling 2 op fusions ([#33060](https://github.com/ggml-org/llama.cpp/pull/33060), [#33186](https://github.com/ggml-org/llama.cpp/pull/33186)), CUDA indexed-bias Flash Attention ([#33053](https://github.com/ggml-org/llama.cpp/pull/33053), [#33063](https://github.com/ggml-org/llama.cpp/pull/33063)), and mainline DSpark ([#32218](https://github.com/ggml-org/llama.cpp/pull/32218)). `unknown model architecture: 'inkling2_loop'` means the checkout is too old.
 
 ## Server
 

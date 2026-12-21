@@ -43,33 +43,7 @@ Confirm both files exist under `/data/AIML/models` before building.
 
 ## Build
 
-Separate clone so the Dual RTX turboquant tree stays untouched. `prism-b10658` or newer.
-
-```bash
-cd ~/Documents/GitHub
-git clone -b prism https://github.com/PrismML-Eng/llama.cpp.git llama.cpp-prism
-cd llama.cpp-prism
-git pull
-rm -rf build && mkdir build && cd build
-cmake .. -DCMAKE_BUILD_TYPE=Release \
-  -DGGML_CUDA=ON \
-  -DCMAKE_CUDA_ARCHITECTURES="120"
-cmake --build . --config Release -j$(nproc)
-cd bin
-```
-
-Fork: [PrismML-Eng/llama.cpp](https://github.com/PrismML-Eng/llama.cpp) branch **`prism`**. `"120"` is GPU compute capability (`sm_120`), not the CUDA toolkit version. PrismML’s fat-binary script uses `120a`; this box pins `"120"`. Omit `-DCMAKE_CUDA_ARCHITECTURES="120"` to autodetect.
-
-Confirm before debugging flags:
-
-```bash
-./llama-server --version          # prism-b10658 or higher (releases have been prism-b10687+)
-./llama-server --help | grep -E 'PTQ1|PQ2' || true
-```
-
-If load later fails with unknown type `PTQ1_0` / `PQ2_0`, you launched **turboquant** or stock llama.cpp. Check `pwd` is `~/Documents/GitHub/llama.cpp-prism/build/bin`.
-
-**Optional shortcut (prebuilt):** [PrismML CUDA 12.8 Linux x64](https://github.com/PrismML-Eng/llama.cpp/releases/latest) (`llama-prism-*-bin-linux-cuda-12.8-x64.tar.gz`). Native `sm_120` is more reliable from the source build above on this Blackwell card.
+Follow [_Dual-RTX6000.setup.md#prism-fork](_Dual-RTX6000.setup.md#prism-fork) (`PrismML-Eng/llama.cpp` branch `prism`, `prism-b10658` or newer, separate `llama.cpp-prism` directory). If load fails with unknown type `PTQ1_0` / `PQ2_0`, confirm `pwd` is `~/Documents/GitHub/llama.cpp-prism/build/bin`.
 
 ## PRIMARY command
 

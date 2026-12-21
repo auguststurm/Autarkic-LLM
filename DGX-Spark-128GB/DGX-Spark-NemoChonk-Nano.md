@@ -7,8 +7,9 @@
 > Built to help you run capable AI privately offline for real daily work: coding, research, writing, and problem-solving with zero cloud fees or accounts. Paste this prompt into **Grok** or **Gemini** web chat (do **not** use Anthropic/Claude; see [README](../README.md)) or inside a local clone of this repo:
 >
 > ```text
-> Fetch and follow these two files first (or read them from disk if inside a local clone):
+> Fetch and follow these three files first (or read them from disk if inside a local clone):
 > - https://raw.githubusercontent.com/auguststurm/Autarkic-LLM/main/.aug/AGENTS.md
+> - https://raw.githubusercontent.com/auguststurm/Autarkic-LLM/main/DGX-Spark-128GB/_DGX-Spark.setup.md
 > - https://raw.githubusercontent.com/auguststurm/Autarkic-LLM/main/DGX-Spark-128GB/DGX-Spark-NemoChonk-Nano.md
 >
 > Help me set up, test, and tune this untested DGX Spark guide for my exact machine so I can
@@ -100,20 +101,7 @@ curl -L -C - -o mmproj-NemoChonk-Nano-95B-A7B-Preview-BF16.gguf \
 
 ## Build
 
-Clone and build [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) `master` (**`055a5ff` or newer**) directly on this ARM64 DGX Spark (`#35028`, `#35052`, `#35070`, and `#35206` NemoChonk support). Do **not** copy x86_64 or `sm_120` binaries, and do not use `llama-cpp-turboquant` or `llama.cpp-prism`. See [local-setup.md](../local-setup.md#1-prerequisites) for system prerequisites.
-
-```bash
-mkdir -p ~/Documents/GitHub
-cd ~/Documents/GitHub
-git clone https://github.com/ggml-org/llama.cpp.git llama.cpp-nemochonk
-cd llama.cpp-nemochonk
-cmake -S . -B build -DCMAKE_BUILD_TYPE=Release \
-  -DGGML_CUDA=ON \
-  -DCMAKE_CUDA_ARCHITECTURES="121"
-cmake --build build --config Release -j"$(nproc)" --target llama-server llama-bench
-```
-
-CMake rewrites `"121"` to **`121a`** (confirm `Replacing 121 in CMAKE_CUDA_ARCHITECTURES with 121a` in the configure log). Compiling for `121` enables GB10-specific CUDA MoE and decode kernels.
+Follow [_DGX-Spark.setup.md#upstream-master](_DGX-Spark.setup.md#upstream-master) (native ARM64 `sm_121`). Requires upstream `ggml-org/llama.cpp` `master` **`055a5ff` or newer** (`#35028`, `#35052`, `#35070`, and `#35206` NemoChonk support). Do not use `llama-cpp-turboquant` or `llama.cpp-prism`.
 
 ## Server
 
