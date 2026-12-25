@@ -17,6 +17,8 @@ Single home for repository-wide knowledge. Hardware guides link here instead of 
   gotcha tables (Qwen 27B, Muse Glimmer, LFM2.5, MiniCPM5).
 - `_Pi-Coding-Agent-Graphs/pi-coding-agent-graphs.md`: multi-agent Pi workflows, `pi-subagents`,
   and Tavily research skills.
+- `_Use-Cases/README.md`: task-based local model rankings and workflows explaining why to pick
+  each model (`creative-writing.md`, `image-processing.md`, and future use-case guides).
 - `glossary.md`: plain-language inference terms and reading links.
 - `ai-assisted-setup.md`: lightweight entrypoint pointing coding agents and web chats to
   `.aug/AGENTS.md`.

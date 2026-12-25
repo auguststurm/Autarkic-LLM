@@ -221,6 +221,7 @@ Your hardware is not in the table, or you want to test and graduate an `⚠️ U
 - **[`llama-cpp-turboquant.md`](llama-cpp-turboquant.md)**: deep dive into fork internals, TurboQuant tiers, and a flag-by-flag `llama-server` reference (with a key-learnings TL;DR)
 - **[`agentic-harnesses.md`](agentic-harnesses.md)**: Pi / OpenClaw / Hermes, ranked for local use, and how to connect them
 - **[`_Pi-Coding-Agent-Graphs/pi-coding-agent-graphs.md`](_Pi-Coding-Agent-Graphs/pi-coding-agent-graphs.md)**: Pi workflows/graphs, Tavily, and the example [`search-topic-research`](_Pi-Coding-Agent-Graphs/example-skills/search-topic-research/) skill
+- **[`_Use-Cases/`](_Use-Cases/README.md)**: task-based local model rankings and supporting workflows — **why** to pick each model ([Model Strengths Overview](_Use-Cases/model-strengths.md), [Creative Writing](_Use-Cases/creative-writing.md), [Image Processing & Description](_Use-Cases/image-processing.md))
 - **[`glossary.md`](glossary.md)**: plain-language terms + curated further reading
 - **Per-hardware setup guides (`<Hardware-Dir>/_<Hardware>.setup.md`)**: pinned at the top of each of the 18 hardware directories with exact OS/backend guardrails and copy-paste `llama.cpp` build commands
 - **Model guides (`<Hardware-Dir>/<Hardware>-<Model>.md`)**: lean per-model recipes (weights, `llama-server` flags, presets, confirm checks, and Pi `models.json`) linked in the table above
@@ -236,6 +237,7 @@ Autarkic-LLM/
 ├── _Pi-Coding-Agent-Graphs/
 │   ├── pi-coding-agent-graphs.md
 │   └── example-skills/search-topic-research/
+├── _Use-Cases/                     # Ranked model picks & workflows by task (model-strengths.md, creative-writing.md, image-processing.md)
 ├── glossary.md
 ├── AMD-7900-XTX/                   # Vulkan Qwen3.6 MTP (tested) · Muse 1.5 / Qwen4 / Inkling 2 Mini Vulkan untested · Bonsai 2 HIP untested
 ├── DGX-Spark-128GB/                # 3.6 tested · NemoChonk Nano / Muse 1.5 / Qwen4 / 3.8 / LFM2.5 / Bonsai 2 / Inkling 2 Mini untested
@@ -261,6 +263,6 @@ Autarkic-LLM/
 
 This repository is intentionally pragmatic. Settings for **Tested** hardware have been validated on the physical machine; **Untested** configs are careful starting points and may need tuning. Corrections and results are welcome via issues/PRs.
 
-**Last Updated:** 2026-12-22 (Graduated RTX PRO 6000 Muse Glimmer 30B 1.0 and added tested RTX PRO 5000 Muse Glimmer 30B 1.0 guides using Bartowski `darkc0de` Heretic `Q8_0` + Apache 2.0 `incoai` DFlash-2 on upstream `llama.cpp` `master` `055a5ff`)  
+**Last Updated:** 2026-12-25 (Added `_Use-Cases/` directory with `model-strengths.md` overview and ranked local model guides for Creative Writing and Image Processing & Description)  
 **Maintained by:** August Sturm  
 **License:** see [LICENSE](LICENSE)
